@@ -5,7 +5,6 @@
 .body{
   background-color: #252525;
   color:#fff;
-  width: 100vw;
 }
 .markdown-body{
   margin: 20px auto 0px auto;
@@ -37,7 +36,13 @@
     font-size: 19px;
   }
 
-  li::before {
+  #artic ul {
+    color: rgb(206, 206, 206);
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  ol > li::before {
     counter-increment: step-counter;
     content: counter(step-counter);
     padding-left: 10px;
