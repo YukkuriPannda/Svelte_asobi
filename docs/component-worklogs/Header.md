@@ -19,6 +19,7 @@
 | `blog-drive_my_car`          | `header`            | `[data-visual-id="header"]` |
 | `blog-JBLT450bt01`           | `header`            | `[data-visual-id="header"]` |
 | `blog-LimiT`                 | `header`            | `[data-visual-id="header"]` |
+| `blog-LogicoolSignatureM750` | `header`           | `[data-visual-id="header"]` |
 | `blog-onnnanoinai-otokotati` | `header`            | `[data-visual-id="header"]` |
 | `blog-PignosePGB100`         | `header`            | `[data-visual-id="header"]` |
 | `blog-TestBlog1`             | `header`            | `[data-visual-id="header"]` |

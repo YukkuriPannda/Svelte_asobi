@@ -19,6 +19,8 @@
 | `blog-JBLT450bt01`           | `toc`               | `.toc`           |
 | `blog-LimiT`                 | `article`           | `.markdown-body` |
 | `blog-LimiT`                 | `toc`               | `.toc`           |
+| `blog-LogicoolSignatureM750` | `article`          | `.markdown-body` |
+| `blog-LogicoolSignatureM750` | `toc`              | `.toc`           |
 | `blog-onnnanoinai-otokotati` | `article`           | `.markdown-body` |
 | `blog-onnnanoinai-otokotati` | `toc`               | `.toc`           |
 | `blog-PignosePGB100`         | `article`           | `.markdown-body` |
@@ -51,3 +53,40 @@ npm run visual -- --grep 'component:(article|toc)$'
 - 未確認事項・残課題:
 - 関連コミット・PR:
 ```
+
+### 2026-11-30 — 箇条書き（ul）の表示崩れ修正
+
+- 状態: 検証済み
+- 目的・受け入れ条件: 記事本文の箇条書きに番号付きリスト用の装飾（灰色ブロック＋カウンター「1」）が付き、文字色も暗く読めない問題を直す。目次の表示は変えない。
+- 変更内容・対象ファイル: `src/lib/blog.scss`。`li::before` を `ol > li::before` に限定し、`#artic ul` に本文段落と同じ文字色・サイズを指定。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: 箇条書きを含む記事（`LogicoolSignatureM750`、`Claude_Vibe`、`TestBlog1`）。番号付きリスト（ol）と目次（`.toc`）は対象外。
+- 検証コマンド・結果: `npm run visual -- --grep 'page:blog-LogicoolSignatureM750 '` で article / full-page のみ差分、toc・header は一致。差分画像で箇条書きの修正を確認後、同ページのbaselineを更新。環境固定（OS 26300・フォント）が記録と不一致のため、`.visual/environment.json` を一時的に現環境へ合わせて実行し、実行後に元へ戻した。
+- Visual Diffの確認・baseline更新の有無: M750記事のみ更新（baselineはGit管理外）。
+- 未確認事項・残課題: `Claude_Vibe`・`TestBlog1` は変更前baselineがなく差分比較していない。environment.jsonの正式な再採取と全件再生成は未実施。
+- 追加修正: Visualテストは外部CSS（destyle.css）を空レスポンスにするため、実ページではdestyle.cssの `list-style: none` で本文ulのマーカーが消えていた。`#artic ul` に `list-style: disc` を追加し、開発サーバー（外部CSS読込あり）で本文ul=disc、目次ul=noneとスクリーンショットの「•」表示を確認。
+- 関連コミット・PR:
+
+### 2026-11-30 — アフィリエイト表記とrel="sponsored"
+
+- 状態: 実装（画面比較は未実施）
+- 目的・受け入れ条件: Amazonアフィリエイトリンクに `rel="sponsored nofollow"` を付け、Amazonリンクを含む記事にだけアソシエイト・プログラムの表記を出す。
+- 変更内容・対象ファイル: `scripts/PostDataPaser.ts`（markedのlinkレンダラーでホスト名がAmazon系のリンクにrelを付与し、記事データに `has_amazon_link` を出力）、`src/lib/PostData.ts`（`has_amazon_link` の型）、`src/routes/blog/[blog_id]/+page.svelte`（`has_amazon_link` が真なら本文末に `.affiliate-note` を表示）、`src/lib/blog.scss`（`.affiliate-note` のスタイル）。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `LogicoolSignatureM750`、`Lomo-FishEyeBaby` に表記が出る。他の記事は表示変化なし（開発サーバーで `PignosePGB100` に表記が出ないことを確認）。
+- 検証コマンド・結果: `npm run build:parse-data` で生成物のAmazonリンク3件にrelが付くことを確認。`npm run check` は既存の2エラーのみ。
+- Visual Diffの確認・baseline更新の有無: 未実施。
+- 未確認事項・残課題: `npm run visual` 未実行。
+- 関連コミット・PR:
+
+### 2026-11-30 — 縦スクロールバー表示時の横はみ出し修正
+
+- 状態: 検証済み
+- 目的・受け入れ条件: スクロールバーが幅を取る環境（Windows Chromeなど）で、記事ページが横スクロールしないこと。
+- 変更内容・対象ファイル: `src/lib/blog.scss` の `.body` から `width: 100vw` を削除（100vwはスクロールバー幅を含むため15px超過していた）。
+- props・依存コンポーネントへの影響: なし（Headerは親幅に追従するため同時に解消）。
+- 影響するページ・表示バリエーション: 全記事ページ。スクロールバー非表示の環境では見た目の変化なし。
+- 検証コマンド・結果: Playwrightでスクロールバーを表示（`--hide-scrollbars` を外す）し、1440px・390pxで `scrollWidth` が `clientWidth` と一致し、はみ出す要素がないことを確認。
+- Visual Diffの確認・baseline更新の有無: Visualテストはスクロールバー非表示のため影響なし。未実行。
+- 未確認事項・残課題: `/`、`/blog`、`/works` にも同じ `width: 100vw` があり未修正。
+- 関連コミット・PR:

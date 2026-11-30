@@ -4,6 +4,28 @@ import matter from "gray-matter";
 import { marked } from "marked";
 import { BlogPost } from "../src/lib/PostData";
 import { PhotoPost } from "../src/lib/PostData";
+// Amazonのアフィリエイトリンクに rel="sponsored" を付ける（Googleの広告リンク推奨）
+const defaultRenderer = new marked.Renderer();
+const amazonHost = /(^|\.)(amazon\.co\.jp|amazon\.com|amzn\.to|amzn\.asia|link\.amazon)$/i;
+const isAmazonLink = (href: string) => {
+  try {
+    return amazonHost.test(new URL(href, "https://rhoknov.net").hostname);
+  } catch {
+    return false;
+  }
+};
+let foundAmazonLink = false; // 記事ごとに変換前にリセットし、アソシエイト表記の表示に使う
+marked.use({
+  renderer: {
+    link(href, title, text) {
+      const html = defaultRenderer.link.call(this, href, title, text);
+      if (!href || !isAmazonLink(href)) return html;
+      foundAmazonLink = true;
+      return html.replace("<a ", '<a rel="sponsored nofollow" ');
+    },
+  },
+});
+
 const blogDirPath = "content/posts/";
 const blogOutputFilePath = "src/lib/generated/blog_output.json";
 const photoDirPath = "content/photos/";
@@ -46,11 +68,13 @@ const parseBlogMarkdownFilesToJSON = () => {
       const fileContent = fs.readFileSync(filePath, "utf-8");
       const { data, content } = matter(fileContent);
 
+      foundAmazonLink = false;
       const content_html = marked(content);
       allPosts.push(
         {
           ...data,
           content: content_html,
+          has_amazon_link: foundAmazonLink,
           id: path.basename(file, ".md"),
         } as BlogPost,
       );
