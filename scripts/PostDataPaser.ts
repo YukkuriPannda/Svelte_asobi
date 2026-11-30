@@ -6,12 +6,19 @@ import { BlogPost } from "../src/lib/PostData";
 import { PhotoPost } from "../src/lib/PostData";
 // Amazonのアフィリエイトリンクに rel="sponsored" を付ける（Googleの広告リンク推奨）
 const defaultRenderer = new marked.Renderer();
-const amazonLink = /^https?:\/\/([a-z0-9-]+\.)*(amazon\.co\.jp|amazon\.com|amzn\.to|amzn\.asia|link\.amazon)\//i;
+const amazonHost = /(^|\.)(amazon\.co\.jp|amazon\.com|amzn\.to|amzn\.asia|link\.amazon)$/i;
+const isAmazonLink = (href: string) => {
+  try {
+    return amazonHost.test(new URL(href, "https://rhoknov.net").hostname);
+  } catch {
+    return false;
+  }
+};
 marked.use({
   renderer: {
     link(href, title, text) {
       const html = defaultRenderer.link.call(this, href, title, text);
-      return href && amazonLink.test(href) ? html.replace("<a ", '<a rel="sponsored nofollow" ') : html;
+      return href && isAmazonLink(href) ? html.replace("<a ", '<a rel="sponsored nofollow" ') : html;
     },
   },
 });

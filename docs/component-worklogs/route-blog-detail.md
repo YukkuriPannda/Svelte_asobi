@@ -19,6 +19,8 @@
 | `blog-JBLT450bt01`           | `toc`               | `.toc`           |
 | `blog-LimiT`                 | `article`           | `.markdown-body` |
 | `blog-LimiT`                 | `toc`               | `.toc`           |
+| `blog-LogicoolSignatureM750` | `article`          | `.markdown-body` |
+| `blog-LogicoolSignatureM750` | `toc`              | `.toc`           |
 | `blog-onnnanoinai-otokotati` | `article`           | `.markdown-body` |
 | `blog-onnnanoinai-otokotati` | `toc`               | `.toc`           |
 | `blog-PignosePGB100`         | `article`           | `.markdown-body` |
