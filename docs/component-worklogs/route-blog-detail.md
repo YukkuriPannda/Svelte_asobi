@@ -64,6 +64,18 @@ npm run visual -- --grep 'component:(article|toc)$'
 - 未確認事項・残課題: `Claude_Vibe`・`TestBlog1` は変更前baselineがなく差分比較していない。environment.jsonの正式な再採取と全件再生成は未実施。
 - 関連コミット・PR:
 
+### 2026-11-30 — アフィリエイト表記とrel="sponsored"
+
+- 状態: 実装（画面比較は未実施）
+- 目的・受け入れ条件: Amazonアフィリエイトリンクに `rel="sponsored nofollow"` を付け、Amazonリンクを含む記事にだけアソシエイト・プログラムの表記を出す。
+- 変更内容・対象ファイル: `scripts/PostDataPaser.ts`（markedのlinkレンダラーでAmazon系URLにrelを付与）、`src/routes/blog/[blog_id]/+page.svelte`（本文に `rel="sponsored` があれば本文末に `.affiliate-note` を表示）、`src/lib/blog.scss`（`.affiliate-note` のスタイル）。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `LogicoolSignatureM750`、`Lomo-FishEyeBaby` に表記が出る。他の記事は表示変化なし（開発サーバーで `PignosePGB100` に表記が出ないことを確認）。
+- 検証コマンド・結果: `npm run build:parse-data` で生成物のAmazonリンク3件にrelが付くことを確認。`npm run check` は既存の2エラーのみ。
+- Visual Diffの確認・baseline更新の有無: 未実施。
+- 未確認事項・残課題: `npm run visual` 未実行。
+- 関連コミット・PR:
+
 ### 2026-11-30 — 縦スクロールバー表示時の横はみ出し修正
 
 - 状態: 検証済み

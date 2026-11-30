@@ -4,6 +4,18 @@ import matter from "gray-matter";
 import { marked } from "marked";
 import { BlogPost } from "../src/lib/PostData";
 import { PhotoPost } from "../src/lib/PostData";
+// Amazonのアフィリエイトリンクに rel="sponsored" を付ける（Googleの広告リンク推奨）
+const defaultRenderer = new marked.Renderer();
+const amazonLink = /^https?:\/\/([a-z0-9-]+\.)*(amazon\.co\.jp|amazon\.com|amzn\.to|amzn\.asia|link\.amazon)\//i;
+marked.use({
+  renderer: {
+    link(href, title, text) {
+      const html = defaultRenderer.link.call(this, href, title, text);
+      return href && amazonLink.test(href) ? html.replace("<a ", '<a rel="sponsored nofollow" ') : html;
+    },
+  },
+});
+
 const blogDirPath = "content/posts/";
 const blogOutputFilePath = "src/lib/generated/blog_output.json";
 const photoDirPath = "content/photos/";

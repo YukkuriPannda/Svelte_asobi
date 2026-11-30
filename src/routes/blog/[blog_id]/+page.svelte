@@ -75,5 +75,8 @@
 			{/if}
 		</nav>
 		<article id="artic">{@html source}</article>
+		{#if source.includes('rel="sponsored')}
+			<p class="affiliate-note">Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</p>
+		{/if}
 	</div>
 </div>
