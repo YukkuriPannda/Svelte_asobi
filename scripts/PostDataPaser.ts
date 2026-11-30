@@ -18,7 +18,7 @@ marked.use({
   renderer: {
     link(href, title, text) {
       const html = defaultRenderer.link.call(this, href, title, text);
-      return href && isAmazonLink(href) ? html.replace("<a ", '<a rel="sponsored nofollow" ') : html;
+      return href && isAmazonLink(href) ? html.replace("<a ", '<a rel="sponsored nofollow" data-amazon-affiliate ') : html;
     },
   },
 });

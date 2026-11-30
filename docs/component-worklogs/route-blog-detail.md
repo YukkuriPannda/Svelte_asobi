@@ -71,7 +71,7 @@ npm run visual -- --grep 'component:(article|toc)$'
 
 - 状態: 実装（画面比較は未実施）
 - 目的・受け入れ条件: Amazonアフィリエイトリンクに `rel="sponsored nofollow"` を付け、Amazonリンクを含む記事にだけアソシエイト・プログラムの表記を出す。
-- 変更内容・対象ファイル: `scripts/PostDataPaser.ts`（markedのlinkレンダラーでAmazon系URLにrelを付与）、`src/routes/blog/[blog_id]/+page.svelte`（本文に `rel="sponsored` があれば本文末に `.affiliate-note` を表示）、`src/lib/blog.scss`（`.affiliate-note` のスタイル）。
+- 変更内容・対象ファイル: `scripts/PostDataPaser.ts`（markedのlinkレンダラーでAmazon系URLにrelを付与）、`src/routes/blog/[blog_id]/+page.svelte`（パーサーがAmazon判定したリンクに付ける `data-amazon-affiliate` が本文にあれば本文末に `.affiliate-note` を表示）、`src/lib/blog.scss`（`.affiliate-note` のスタイル）。
 - props・依存コンポーネントへの影響: なし。
 - 影響するページ・表示バリエーション: `LogicoolSignatureM750`、`Lomo-FishEyeBaby` に表記が出る。他の記事は表示変化なし（開発サーバーで `PignosePGB100` に表記が出ないことを確認）。
 - 検証コマンド・結果: `npm run build:parse-data` で生成物のAmazonリンク3件にrelが付くことを確認。`npm run check` は既存の2エラーのみ。
