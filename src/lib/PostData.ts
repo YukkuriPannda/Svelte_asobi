@@ -9,6 +9,7 @@ export type BlogPost = {
   description?: string;
   thumbnail_path?: string;
   content?: string;
+  has_amazon_link?: boolean;
 };
 export type PhotoPost = {
   draft: boolean;

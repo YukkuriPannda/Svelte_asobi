@@ -14,11 +14,14 @@ const isAmazonLink = (href: string) => {
     return false;
   }
 };
+let foundAmazonLink = false; // 記事ごとに変換前にリセットし、アソシエイト表記の表示に使う
 marked.use({
   renderer: {
     link(href, title, text) {
       const html = defaultRenderer.link.call(this, href, title, text);
-      return href && isAmazonLink(href) ? html.replace("<a ", '<a rel="sponsored nofollow" data-amazon-affiliate ') : html;
+      if (!href || !isAmazonLink(href)) return html;
+      foundAmazonLink = true;
+      return html.replace("<a ", '<a rel="sponsored nofollow" ');
     },
   },
 });
@@ -65,11 +68,13 @@ const parseBlogMarkdownFilesToJSON = () => {
       const fileContent = fs.readFileSync(filePath, "utf-8");
       const { data, content } = matter(fileContent);
 
+      foundAmazonLink = false;
       const content_html = marked(content);
       allPosts.push(
         {
           ...data,
           content: content_html,
+          has_amazon_link: foundAmazonLink,
           id: path.basename(file, ".md"),
         } as BlogPost,
       );
