@@ -64,6 +64,7 @@ npm run visual -- --grep 'component:(article|toc)$'
 - 検証コマンド・結果: `npm run visual -- --grep 'page:blog-LogicoolSignatureM750 '` で article / full-page のみ差分、toc・header は一致。差分画像で箇条書きの修正を確認後、同ページのbaselineを更新。環境固定（OS 26300・フォント）が記録と不一致のため、`.visual/environment.json` を一時的に現環境へ合わせて実行し、実行後に元へ戻した。
 - Visual Diffの確認・baseline更新の有無: M750記事のみ更新（baselineはGit管理外）。
 - 未確認事項・残課題: `Claude_Vibe`・`TestBlog1` は変更前baselineがなく差分比較していない。environment.jsonの正式な再採取と全件再生成は未実施。
+- 追加修正: Visualテストは外部CSS（destyle.css）を空レスポンスにするため、実ページではdestyle.cssの `list-style: none` で本文ulのマーカーが消えていた。`#artic ul` に `list-style: disc` を追加し、開発サーバー（外部CSS読込あり）で本文ul=disc、目次ul=noneとスクリーンショットの「•」表示を確認。
 - 関連コミット・PR:
 
 ### 2026-11-30 — アフィリエイト表記とrel="sponsored"
