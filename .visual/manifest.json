@@ -95,6 +95,11 @@
 					"source": "src/lib/components/BlogPanel.svelte"
 				},
 				{
+					"id": "card-LogicoolSignatureM750",
+					"selector": "[data-visual-id=\"blog-card-LogicoolSignatureM750\"]",
+					"source": "src/lib/components/BlogPanel.svelte"
+				},
+				{
 					"id": "card-TestBlog1",
 					"selector": "[data-visual-id=\"blog-card-TestBlog1\"]",
 					"source": "src/lib/components/BlogPanel.svelte"
@@ -278,6 +283,29 @@
 			"id": "blog-onnnanoinai-otokotati",
 			"route": "/blog/[blog_id]",
 			"url": "/blog/onnnanoinai-otokotati",
+			"ready": ".markdown-body",
+			"components": [
+				{
+					"id": "header",
+					"selector": "[data-visual-id=\"header\"]",
+					"source": "src/lib/components/Header.svelte"
+				},
+				{
+					"id": "article",
+					"selector": ".markdown-body",
+					"source": "src/routes/blog/[blog_id]/+page.svelte"
+				},
+				{
+					"id": "toc",
+					"selector": ".toc",
+					"source": "src/routes/blog/[blog_id]/+page.svelte"
+				}
+			]
+		},
+		{
+			"id": "blog-LogicoolSignatureM750",
+			"route": "/blog/[blog_id]",
+			"url": "/blog/LogicoolSignatureM750",
 			"ready": ".markdown-body",
 			"components": [
 				{
