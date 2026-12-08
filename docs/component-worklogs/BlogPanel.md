@@ -12,6 +12,7 @@
 | ページID | Visual component ID          | セレクタ                                             |
 | -------- | ---------------------------- | ---------------------------------------------------- |
 | `blog`   | `card-Claude_Vibe`           | `[data-visual-id="blog-card-Claude_Vibe"]`           |
+| `blog`   | `card-DOPAGAKI-Z`            | `[data-visual-id="blog-card-DOPAGAKI-Z"]`            |
 | `blog`   | `card-drive_my_car`          | `[data-visual-id="blog-card-drive_my_car"]`          |
 | `blog`   | `card-JBLT450bt01`           | `[data-visual-id="blog-card-JBLT450bt01"]`           |
 | `blog`   | `card-LimiT`                 | `[data-visual-id="blog-card-LimiT"]`                 |
@@ -21,7 +22,7 @@
 | `blog`   | `card-TestBlog1`             | `[data-visual-id="blog-card-TestBlog1"]`             |
 
 ```powershell
-npm run visual -- --grep 'component:(card-Claude_Vibe|card-drive_my_car|card-JBLT450bt01|card-LimiT|card-LogicoolSignatureM750|card-onnnanoinai-otokotati|card-PignosePGB100|card-TestBlog1)$'
+npm run visual -- --grep 'component:(card-Claude_Vibe|card-DOPAGAKI-Z|card-drive_my_car|card-JBLT450bt01|card-LimiT|card-LogicoolSignatureM750|card-onnnanoinai-otokotati|card-PignosePGB100|card-TestBlog1)$'
 ```
 
 ## 記録の書き方

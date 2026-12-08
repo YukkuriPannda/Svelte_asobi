@@ -13,6 +13,8 @@
 | ---------------------------- | ------------------- | ---------------- |
 | `blog-Claude_Vibe`           | `article`           | `.markdown-body` |
 | `blog-Claude_Vibe`           | `toc`               | `.toc`           |
+| `blog-DOPAGAKI-Z`            | `article`           | `.markdown-body` |
+| `blog-DOPAGAKI-Z`            | `toc`               | `.toc`           |
 | `blog-drive_my_car`          | `article`           | `.markdown-body` |
 | `blog-drive_my_car`          | `toc`               | `.toc`           |
 | `blog-JBLT450bt01`           | `article`           | `.markdown-body` |

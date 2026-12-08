@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Header from '$lib/components/Header.svelte';
 
-	const images = ['/Works/01Procon.png', '/Works/02LimiT.png'];
+	const images = ['/Works/01Procon.png', '/Works/02LimiT.png', '/Works/03DOPAGAKI-Z.png'];
 	function getSlug(src: string) {
 		const filename = src.split('/').pop() ?? '';
 		return filename.replace(/\.[^.]+$/, '').replace(/^\d+/, '');
