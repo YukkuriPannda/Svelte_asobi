@@ -45,9 +45,6 @@
 			<p>KLOUD Hackathon#3 Excellence Award</p>
 		</div>
 	</div>
-	<div class = "timeline">
-		<a class = "twitter-timeline" data-width="500" data-height="300" data-theme="dark" href="https://twitter.com/Rhoknov?ref_src=twsrc%5Etfw">Tweets by Rhoknov</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-	</div>
 	
 	
 </div>
@@ -114,12 +111,5 @@
 	}
 	.KLOUD img{
 		filter: invert(84%) sepia(0%) saturate(3046%) hue-rotate(49deg) brightness(97%) contrast(85%);
-	}
-	:global(.twitter-timeline){
-		margin: auto;
-	}
-	/* 埋め込みの data-width=500 が狭い画面で横スクロールを出さないようにする */
-	.timeline :global(iframe) {
-		max-width: 100%;
 	}
 </style>
