@@ -1,7 +1,7 @@
 {
 	"platform": "win32",
-	"osRelease": "10.0.26200",
+	"osRelease": "10.0.26300",
 	"node": "v25.4.0",
 	"playwright": "1.56.1",
-	"fontsSha256": "50c75fac5e84d61424165f4d51de08a77ce16433408015d36e259ca893dd1de2"
+	"fontsSha256": "7321e061d408bada250a1b8a96d6ed6e3dfdcf09d1a5351b776cef0dd6df1479"
 }
