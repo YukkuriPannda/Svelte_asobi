@@ -40,4 +40,18 @@
 		margin-bottom: 20px;
 		font-weight: bold;
 	}
+	/* 長い日付・タイトルで枠からはみ出さないよう、縮められるようにする */
+	.main > div {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+	@media (max-width: 600px) {
+		.main > img {
+			width: 64px;
+			margin-right: 12px;
+		}
+		.main > div > h1 {
+			font-size: 14pt;
+		}
+	}
 </style>
