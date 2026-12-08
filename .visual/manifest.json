@@ -70,6 +70,11 @@
 					"source": "src/lib/components/BlogPanel.svelte"
 				},
 				{
+					"id": "card-DOPAGAKI-Z",
+					"selector": "[data-visual-id=\"blog-card-DOPAGAKI-Z\"]",
+					"source": "src/lib/components/BlogPanel.svelte"
+				},
+				{
 					"id": "card-drive_my_car",
 					"selector": "[data-visual-id=\"blog-card-drive_my_car\"]",
 					"source": "src/lib/components/BlogPanel.svelte"
@@ -191,6 +196,29 @@
 			"id": "blog-Claude_Vibe",
 			"route": "/blog/[blog_id]",
 			"url": "/blog/Claude_Vibe",
+			"ready": ".markdown-body",
+			"components": [
+				{
+					"id": "header",
+					"selector": "[data-visual-id=\"header\"]",
+					"source": "src/lib/components/Header.svelte"
+				},
+				{
+					"id": "article",
+					"selector": ".markdown-body",
+					"source": "src/routes/blog/[blog_id]/+page.svelte"
+				},
+				{
+					"id": "toc",
+					"selector": ".toc",
+					"source": "src/routes/blog/[blog_id]/+page.svelte"
+				}
+			]
+		},
+		{
+			"id": "blog-DOPAGAKI-Z",
+			"route": "/blog/[blog_id]",
+			"url": "/blog/DOPAGAKI-Z",
 			"ready": ".markdown-body",
 			"components": [
 				{
