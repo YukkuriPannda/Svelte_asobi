@@ -63,3 +63,14 @@ npm run visual -- --grep 'component:(profile|awards)$'
 - Visual Diffの確認・baseline更新の有無: 環境不一致のため未実施。このワークツリーに `home/timeline.png` の baseline はない。
 - 未確認事項・残課題: なし。
 - 関連コミット・PR: Issue #6 の作業中（未コミット）
+
+### 2026-12-08 — ロゴの組み立てアニメーションとスクロールでの情報表示（issue #7）
+
+- 状態: 実装（Visual未検証）
+- 目的・受け入れ条件: `/` ではヘッダー（タブ）を最初から表示し、その下にロゴを大きく出して組み立てアニメーションを再生する。下方向のスクロール操作をしても画面は動かさず、ロゴを元の大きさ（150px）に縮めて説明文・アイコン・受賞を表示する。
+- 変更内容・対象ファイル: `src/lib/components/App.svelte`。ロゴを `<img src="/RhoknovLogo.svg">` から `static/RhoknovLogoAnimated.svg` の `?raw` インライン埋め込みに変更。`revealed` 状態を追加し、ホイール（下方向）・タッチの上スワイプ・↓/PageDown/End/Space で表示に切り替える。切り替えまでと切り替え後0.9秒は `html` の `overflow: hidden` と `preventDefault` でスクロールを止める。表示前のロゴは `min(60vmin, 400px)` でヘッダーより下の残り領域の中央に置く。
+- props・依存コンポーネントへの影響: props なし。Header は変更なし。
+- 影響するページ・表示バリエーション: `home` の `profile` / `awards`。`prefers-reduced-motion: reduce`（Visual検証の設定）では最初から表示済みで、ロゴの位置・大きさは従来と同じ。
+- 検証コマンド・結果: `npm run check` は既存の `clickToCopy` の2エラーのみ（警告はロゴの `img` alt 分が1件減って22件）。開発サーバーで、1280×800 のホイール操作（1回目で scrollY 0 のまま表示、2回目から通常スクロール）、390×844 のタッチ操作（scrollY 0 のまま表示）、reduced motion で最初から表示済みを確認。
+- Visual Diffの確認・baseline更新の有無: `npm run visual` は固定環境の不一致（OS 10.0.26200→10.0.26300、フォントハッシュ）で比較前に停止。baseline未更新。
+- 未確認事項・残課題: 固定環境でのVisual比較。実機（iOS/Android）でのタッチ操作。上方向に戻したときにロゴを大きく戻す動きは未実装。
