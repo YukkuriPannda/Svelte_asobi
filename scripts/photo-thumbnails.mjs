@@ -7,10 +7,16 @@ import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const photosDirectory = path.join(root, 'content', 'photos');
-const outputDirectory = path.join(root, 'static', 'photo-thumbnails');
+// thumbnails: /photo のタイル用。cover: ホーム（/）の全画面背景用。
+const presets = {
+	thumbnails: { directory: 'photo-thumbnails', width: 768, quality: 80, script: 'photos:thumbnails' },
+	cover: { directory: 'photo-cover', width: 1920, quality: 75, script: 'photos:cover' }
+};
+const preset = presets[process.argv[3] ?? 'thumbnails'];
+if (!preset) throw new Error(`Unknown preset: ${process.argv[3]} (${Object.keys(presets).join(' | ')})`);
+const outputDirectory = path.join(root, 'static', preset.directory);
 const manifestPath = path.join(outputDirectory, 'manifest.json');
-const width = 768;
-const quality = 80;
+const { width, quality } = preset;
 
 function trackedPhotoFiles() {
 	const result = execFileSync('git', ['ls-files', '--', 'content/photos/*.md'], {
@@ -77,10 +83,10 @@ async function check() {
 	try {
 		manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 	} catch {
-		throw new Error('Thumbnail manifest is missing. Run npm run photos:thumbnails.');
+		throw new Error(`Thumbnail manifest is missing. Run npm run ${preset.script}.`);
 	}
 	if (manifest.width !== width || manifest.quality !== quality || manifest.format !== 'webp') {
-		throw new Error('Thumbnail settings changed. Run npm run photos:thumbnails.');
+		throw new Error(`Thumbnail settings changed. Run npm run ${preset.script}.`);
 	}
 	if (!Array.isArray(manifest.photos)) throw new Error('Thumbnail manifest has no photos array.');
 	const records = new Map(manifest.photos.map((photo) => [photo.id, photo]));
@@ -106,10 +112,10 @@ async function check() {
 		if (!photos.some((photo) => photo.id === id)) failures.push(`${id}: stale manifest entry`);
 	}
 	if (failures.length) throw new Error(`Photo thumbnail check failed:\n- ${failures.join('\n- ')}`);
-	console.log(`Photo thumbnails are current (${photos.length} files).`);
+	console.log(`Photo ${preset.directory} are current (${photos.length} files).`);
 }
 
 const mode = process.argv[2];
 if (mode === 'generate') await generate();
 else if (mode === 'check') await check();
-else throw new Error('Usage: node scripts/photo-thumbnails.mjs <generate|check>');
+else throw new Error('Usage: node scripts/photo-thumbnails.mjs <generate|check> [thumbnails|cover]');

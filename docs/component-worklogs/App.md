@@ -13,10 +13,9 @@
 | -------- | ------------------- | -------------- |
 | `home`   | `profile`           | `.RhoknovLogo` |
 | `home`   | `awards`            | `.Awards`      |
-| `home`   | `timeline`          | `.timeline`    |
 
 ```powershell
-npm run visual -- --grep 'component:(profile|awards|timeline)$'
+npm run visual -- --grep 'component:(profile|awards)$'
 ```
 
 ## 記録の書き方
@@ -52,3 +51,15 @@ npm run visual -- --grep 'component:(profile|awards|timeline)$'
 - Visual Diffの確認・baseline更新の有無: `npm run visual` は `.visual/environment.json` の環境不一致（OS 10.0.26300・フォントハッシュ変更）で比較前に停止し未実施。baseline更新なし。
 - 未確認事項・残課題: デスクトップ表示の差分は Visual 未実施のため未確認。外部スクリプト読込時の Twitter 埋め込み幅は未確認。実機・Safari未確認。
 - 関連コミット・PR: Issue #4
+
+### 2026-12-08 — X（Twitter）タイムライン埋め込みを削除
+
+- 状態: 実装・検証済み（ローカル）
+- 目的・受け入れ条件: ホームから「Tweets by Rhoknov」（タイムライン埋め込み）を消す。
+- 変更内容・対象ファイル: `src/lib/components/App.svelte` から `.timeline`（`twitter-timeline` のリンクと `platform.twitter.com/widgets.js`）と関連スタイルを削除した。プロフィールの X アイコンのリンクは残した。`.visual/manifest.json` と `.visual/setup.mjs` から Visual 対象 `timeline` を削除した。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `/`。
+- 検証コマンド・結果: `npm run check` は既存エラー2件（`src/routes/photo/+page.svelte`）のみ。開発サーバー＋Playwright Chromiumで「Tweets by Rhoknov」と `twitter-timeline` が無いこと、1440×900・390×844・375×600 でスクロールが発生しないことを確認。
+- Visual Diffの確認・baseline更新の有無: 環境不一致のため未実施。このワークツリーに `home/timeline.png` の baseline はない。
+- 未確認事項・残課題: なし。
+- 関連コミット・PR: Issue #6 の作業中（未コミット）

@@ -52,7 +52,7 @@ for (const entry of manifest.pages) {
 				const hasHeadings = document.querySelector('#artic h1, #artic h2, #artic h3, #artic h4, #artic h5, #artic h6') !== null;
 				return !toc || !hasHeadings || toc.querySelector('li') !== null;
 			});
-			// External photo fixtures and local equipment images must decode.
+			// External photo fixtures, local equipment images and home cover images must decode.
 			const broken = await page.evaluate(() =>
 				Array.from(document.images)
 					.filter((img) => {
@@ -60,7 +60,8 @@ for (const entry of manifest.pages) {
 						if (!img.getAttribute('src')) return false;
 						return (
 							(img.src.startsWith('https://img.rhoknov.net/') ||
-								new URL(img.src).pathname.startsWith('/cameras/')) &&
+								new URL(img.src).pathname.startsWith('/cameras/') ||
+								new URL(img.src).pathname.startsWith('/photo-cover/')) &&
 							!img.naturalWidth
 						);
 					})

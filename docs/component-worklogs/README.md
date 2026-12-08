@@ -17,5 +17,6 @@ Svelteコンポーネントのソースごとに一つの記録を持つ。props
 | UnderConstruction       | `src/lib/components/UnderConstruction.svelte`       | [記録](UnderConstruction.md)       |
 | WorkPanels-Procont      | `src/lib/components/WorkPanels/Procont.svelte`      | [記録](WorkPanels-Procont.md)      |
 | route-blog-detail       | `src/routes/blog/[blog_id]/+page.svelte`            | [記録](route-blog-detail.md)       |
+| route-home              | `src/routes/+page.svelte`                           | [記録](route-home.md)              |
 | route-photo-gallery     | `src/routes/photo/+page.svelte`                     | [記録](route-photo-gallery.md)     |
 | route-works-gallery     | `src/routes/works/+page.svelte`                     | [記録](route-works-gallery.md)     |

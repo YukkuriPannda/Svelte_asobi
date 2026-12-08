@@ -6,10 +6,14 @@
 
 1. `content/photos/<id>.md` に公開する写真の `img_path` を追加する。
 2. 生成対象を確定するため、その写真MarkdownだけをGitに追加する: `git add content/photos/<id>.md`。
-3. `npm run photos:thumbnails` を実行する。
-4. `npm run check:photo-thumbnails` と `npm run build:svelte` を実行する。
-5. Markdownと対応する `static/photo-thumbnails/` のWebP、`manifest.json` を一緒にレビューする。
+3. `npm run photos:thumbnails` と `npm run photos:cover` を実行する。
+4. `npm run check:photo-thumbnails`、`npm run check:photo-cover`、`npm run build:svelte` を実行する。
+5. Markdownと対応する `static/photo-thumbnails/`・`static/photo-cover/` のWebP、各 `manifest.json` を一緒にレビューする。
 
 生成器は `git ls-files content/photos/*.md` が返す追跡済みMarkdownだけを対象にする。通常のbuildではネットから写真をダウンロードしない。サムネイルは幅768px以下、縦横比を維持して拡大せず、EXIFの向きを適用し、WebP品質80で保存する。元画像は変更しない。
 
 `npm run check:photo-thumbnails` はGitで追跡された各写真のIDと `img_path` をmanifestと照合し、ファイル不足や古いIDを検出する。Cloudflare Pagesのbuild環境でもGitコマンドを使うため、ソースcheckoutが必要。`npm run build` はMarkdown全体をJSON化するので、未追跡のローカル写真がある作業ツリーではその写真を含みうる。公開buildはclean checkoutで行い、ローカルではまず `npm run build:svelte` でSvelte側だけ確認する。サムネイル読み込みに失敗したタイルは、元画像へ切り替えずエラー表示を出す。
+
+## ホームのカバー画像
+
+ホーム（`/`）の背景は `static/photo-cover/` のWebPからランダムに1枚を表示する。同じ生成器（`scripts/photo-thumbnails.mjs` の `cover` プリセット）で作り、長辺1920px以下・WebP品質75で保存する。`npm run build` / `build:svelte` は `check:photo-cover` でmanifestを照合するため、写真を追加したら `npm run photos:cover` も実行する。

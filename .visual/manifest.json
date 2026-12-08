@@ -40,11 +40,6 @@
 					"id": "awards",
 					"selector": ".Awards",
 					"source": "src/lib/components/App.svelte"
-				},
-				{
-					"id": "timeline",
-					"selector": ".timeline",
-					"source": "src/lib/components/App.svelte"
 				}
 			]
 		},

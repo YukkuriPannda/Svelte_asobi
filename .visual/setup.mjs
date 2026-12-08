@@ -14,8 +14,7 @@ const pages = [
 		components: [
 			header,
 			c('profile', '.RhoknovLogo', 'src/lib/components/App.svelte'),
-			c('awards', '.Awards', 'src/lib/components/App.svelte'),
-			c('timeline', '.timeline', 'src/lib/components/App.svelte')
+			c('awards', '.Awards', 'src/lib/components/App.svelte')
 		]
 	},
 	{
