@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import App from '$lib/components/App.svelte';
 	import Header from '$lib/components/Header.svelte';
+	import CoverHalftone from '$lib/components/CoverHalftone.svelte';
 	import { photoPost } from '$lib/PostData';
 	import { photoCoverUrl } from '$lib/photo-thumbnails';
 	export const pererender = true;
@@ -11,6 +12,7 @@
 	const covers = photoPost.flatMap((photo) => (photo.img_path ? [photoCoverUrl(photo.id)] : []));
 	let cover: string | undefined;
 	let coverLoaded = false;
+	let coverImg: HTMLImageElement;
 
 	// プリレンダーのため、選択はクライアント側で行う（サーバー側だとビルド時の1枚に固定される）。
 	onMount(() => {
@@ -20,7 +22,11 @@
 
 <div class="home">
 	{#if cover}
-		<img class="cover" class:loaded={coverLoaded} src={cover} alt="" on:load={() => (coverLoaded = true)} />
+		<img class="cover" class:loaded={coverLoaded} src={cover} alt="" bind:this={coverImg} on:load={() => (coverLoaded = true)} />
+		{#if coverLoaded}
+			<!-- ロゴとテキストの周りだけ、カバー写真をぼんやりドットにする -->
+			<CoverHalftone img={coverImg} targets=".RhoknovLogo .logo, .info" />
+		{/if}
 	{/if}
 	<Header />
 	<App />
