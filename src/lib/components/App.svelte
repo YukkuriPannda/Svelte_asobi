@@ -76,9 +76,10 @@
 	}
 	.RhoknovLogo p{
 		position: relative;
-		white-space: nowrap;
 		text-align: center;
+		box-sizing: border-box;
 		width: 100%;
+		padding: 0 20px;
 		margin: auto;
 		font-family: Arial, Helvetica, sans-serif;
 
@@ -116,5 +117,9 @@
 	}
 	:global(.twitter-timeline){
 		margin: auto;
+	}
+	/* 埋め込みの data-width=500 が狭い画面で横スクロールを出さないようにする */
+	.timeline :global(iframe) {
+		max-width: 100%;
 	}
 </style>

@@ -24,4 +24,9 @@
 		background-color: gray;
 		min-height: 100vh;
 	}
+	@media (max-width: 600px) {
+		.main {
+			width: auto;
+		}
+	}
 </style>

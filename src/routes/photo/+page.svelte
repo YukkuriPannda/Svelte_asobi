@@ -312,7 +312,9 @@
 		if (urlParams.get('photo_id')) {
 			openPhotoPost(urlParams.get('photo_id') as string);
 		}
-		device_mobile = /Mobi|Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+		device_mobile =
+			/Mobi|Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent) ||
+			window.matchMedia('(max-width: 600px)').matches;
 		for (const image of document.querySelectorAll<HTMLImageElement>('.photoPost img')) {
 			if (image.complete && image.naturalWidth === 0) {
 				const visualId = image.closest<HTMLElement>('.photoPost')?.dataset.visualId;

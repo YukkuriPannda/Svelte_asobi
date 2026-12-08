@@ -46,3 +46,15 @@ npm run visual -- --grep 'component:(card-Claude_Vibe|card-DOPAGAKI-Z|card-drive
 - 未確認事項・残課題:
 - 関連コミット・PR:
 ```
+
+### 2026-12-08 — モバイル幅でカードを詰める（Issue #4-2）
+
+- 状態: 実装
+- 目的・受け入れ条件: タイトル・日付がカードからはみ出さず読める。
+- 変更内容・対象ファイル: `src/lib/components/BlogPanel.svelte`: テキスト側に `min-width: 0`・`overflow-wrap: anywhere`。600px以下でサムネイル64px・右余白12px・タイトル14pt。
+- props・依存コンポーネントへの影響: propsの変更なし。
+- 影響するページ・表示バリエーション: `/blog` の全カード
+- 検証コマンド・結果: `npm run check` は既存の2件（`clickToCopy.ts` の暗黙any）のみで今回の追加エラーなし。dev サーバーに Playwright（Chromium・390×844）で `/`・`/blog`・`/works`・`/photo`・`/photo/gakusou`（Android UA / 通常UA）を開き、全ページで `scrollWidth` 390、画面外へはみ出す要素なしを確認。スクリーンショットを目視。
+- Visual Diffの確認・baseline更新の有無: `npm run visual` は `.visual/environment.json` の環境不一致（OS 10.0.26300・フォントハッシュ変更）で比較前に停止し未実施。baseline更新なし。
+- 未確認事項・残課題: `min-width`・`overflow-wrap` は全幅に効くが、はみ出さない限り見た目は変わらない想定（Visual 未実施）。実機・Safari未確認。
+- 関連コミット・PR: Issue #4

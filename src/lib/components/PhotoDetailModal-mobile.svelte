@@ -86,15 +86,10 @@
 		touchStartY = null;
 		lastTouchY = null;
 	}
-
-	post?.equipments?.forEach((equipment) => {
-		console.log('Equipment:', equipment);
-	});
 </script>
 
 {#if post}
 	<div class="modalwindow">
-		<p>mobile</p>
 		<div
 			class="modalcontent"
 			bind:this={modalContent}
@@ -197,15 +192,19 @@
 					}
 					.equipments {
 						display: flex;
+						flex-wrap: wrap;
 
 						transition:
 							height 0.5s ease-in-out,
 							width 0.5s ease-in-out;
 						.equipment {
+							min-width: 0;
 							height: auto; /* Ensure images maintain their aspect ratio */
 							text-align: center;
 							img {
 								height: 256px;
+								max-width: 100%;
+								object-fit: contain;
 								filter: invert(88%) sepia(61%) saturate(0%) hue-rotate(229deg) brightness(107%)
 									contrast(101%);
 							}

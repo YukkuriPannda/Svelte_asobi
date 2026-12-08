@@ -38,3 +38,15 @@ npm run visual -- --grep 'component:(dashboard)$'
 - 未確認事項・残課題:
 - 関連コミット・PR:
 ```
+
+### 2026-12-08 — モバイル幅で一覧の幅を広げる（Issue #4-2）
+
+- 状態: 実装
+- 目的・受け入れ条件: 390px幅でブログ一覧のタイトルが普通に読める幅で表示される。
+- 変更内容・対象ファイル: `src/lib/components/BlogDashboard.svelte`: `@media (max-width: 600px)` で `.main` を `width: auto`。カード側は `BlogPanel.md` を参照。
+- props・依存コンポーネントへの影響: propsの変更なし。
+- 影響するページ・表示バリエーション: `/blog`（600px以下のみ）
+- 検証コマンド・結果: `npm run check` は既存の2件（`clickToCopy.ts` の暗黙any）のみで今回の追加エラーなし。dev サーバーに Playwright（Chromium・390×844）で `/`・`/blog`・`/works`・`/photo`・`/photo/gakusou`（Android UA / 通常UA）を開き、全ページで `scrollWidth` 390、画面外へはみ出す要素なしを確認。スクリーンショットを目視。
+- Visual Diffの確認・baseline更新の有無: `npm run visual` は `.visual/environment.json` の環境不一致（OS 10.0.26300・フォントハッシュ変更）で比較前に停止し未実施。baseline更新なし。
+- 未確認事項・残課題: Visual 未実施。実機・Safari未確認。
+- 関連コミット・PR: Issue #4

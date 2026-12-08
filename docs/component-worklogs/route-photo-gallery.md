@@ -298,3 +298,15 @@ npm run visual -- --grep 'component:(gallery|tile-0|tile-1|tile-2|tile-3|tile-4|
 - 背景に同じ写真をblur 40px・brightness 0.1で敷いた（`scripts/photo-og.html` の `#background`、`scripts/photo-og.mjs` で `#background` にもsrcを設定）。
 - `check:photo-og` を追加し `build` / `build:svelte` に組み込んだ。`scripts/photo-og.mjs` に `check` モードを追加（ブラウザを起動せず、`static/photo-og/` の欠落を検出）し、未使用の `writeFile` importを削除した。`scripts/photo-og.html` の `.card` から `padding: 0;` `gap: 0;` を削除し、コメントを `.card` の直上へ移した。
 - 写真を角丸24pxに（`scripts/photo-og.html` の `--photo-radius` と `#photo` の `border-radius`）。
+
+### 2026-12-08 — モバイル判定に画面幅を追加（Issue #4-3-3）
+
+- 状態: 実装
+- 目的・受け入れ条件: PCのブラウザを狭くしたときもモバイル用モーダルを使う。
+- 変更内容・対象ファイル: `src/routes/photo/+page.svelte`: `device_mobile` を UA 判定 または `matchMedia('(max-width: 600px)')` に変更。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `/photo`・`/photo/<id>`（600px以下のPCブラウザ）
+- 検証コマンド・結果: `npm run check` は既存の2件（`clickToCopy.ts` の暗黙any）のみで今回の追加エラーなし。dev サーバーに Playwright（Chromium・390×844）で `/`・`/blog`・`/works`・`/photo`・`/photo/gakusou`（Android UA / 通常UA）を開き、全ページで `scrollWidth` 390、画面外へはみ出す要素なしを確認。スクリーンショットを目視。
+- Visual Diffの確認・baseline更新の有無: `npm run visual` は `.visual/environment.json` の環境不一致（OS 10.0.26300・フォントハッシュ変更）で比較前に停止し未実施。baseline更新なし。
+- 未確認事項・残課題: 判定は読み込み時の1回だけで、開いた後のリサイズには追従しない。Visual 未実施。
+- 関連コミット・PR: Issue #4
