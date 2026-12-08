@@ -62,7 +62,6 @@
 <div class="Body" class:revealed style:--top="{top}px">
 	<div class="RhoknovLogo" bind:this={logoArea}>
 		<div class="logo">{@html logo}</div>
-		<p class="info">I was the leader of the 2024 Oyama College of Technology Programming Contest project.</p>
 		<div class="icons info">
 			<div class="instagram">
 				<a href="https://www.instagram.com/funahaya1991/">
@@ -148,16 +147,6 @@
 		.info {
 			transition: none;
 		}
-	}
-	.RhoknovLogo p{
-		position: relative;
-		text-align: center;
-		box-sizing: border-box;
-		width: 100%;
-		padding: 0 20px;
-		margin: auto;
-		font-family: Arial, Helvetica, sans-serif;
-
 	}
 	
 	.icons {

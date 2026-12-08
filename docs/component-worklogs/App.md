@@ -74,3 +74,10 @@ npm run visual -- --grep 'component:(profile|awards)$'
 - 検証コマンド・結果: `npm run check` は既存の `clickToCopy` の2エラーのみ（警告はロゴの `img` alt 分が1件減って22件）。開発サーバーで、1280×800 のホイール操作（1回目で scrollY 0 のまま表示、2回目から通常スクロール）、390×844 のタッチ操作（scrollY 0 のまま表示）、reduced motion で最初から表示済みを確認。
 - Visual Diffの確認・baseline更新の有無: `npm run visual` は固定環境の不一致（OS 10.0.26200→10.0.26300、フォントハッシュ）で比較前に停止。baseline未更新。
 - 未確認事項・残課題: 固定環境でのVisual比較。実機（iOS/Android）でのタッチ操作。上方向に戻したときにロゴを大きく戻す動きは未実装。
+
+### 2026-12-08 紹介文を削除
+
+- 変更内容: 依頼「I was~~の文言消そう」に合わせ、ロゴ下の紹介文「I was the leader of the 2024 Oyama College of Technology Programming Contest project.」と、その専用スタイル `.RhoknovLogo p` を削除した。
+- 影響するページ・表示バリエーション: `home`。CoverHalftone の文字のドットは残るアイコン・受賞の文字に掛かる。
+- 検証コマンド・結果: `npm run check`、1280×800でreveal後のスクリーンショット。
+- Visual Diffの確認・baseline更新の有無: 固定環境の不一致で未実行。`home` のbaselineは更新が必要になる見込み。
