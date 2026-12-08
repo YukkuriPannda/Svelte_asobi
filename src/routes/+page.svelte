@@ -52,7 +52,7 @@
 	.home {
 		position: relative;
 		isolation: isolate;
-		background: #111;
+		background: var(--color-ink);
 		/* ヘッダーとAppを縦に並べ、Appの height: 100% を残りの高さに収めてスクロールを出さない。 */
 		display: flex;
 		flex-direction: column;
@@ -61,7 +61,7 @@
 		height: 100dvh;
 		/* 低い画面で中身が収まらない場合も、ホームはスクロールさせず下端で切る。 */
 		overflow: hidden;
-		color: white;
+		color: var(--color-paper);
 	}
 	.cover {
 		position: absolute;

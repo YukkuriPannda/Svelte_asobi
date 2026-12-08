@@ -92,3 +92,15 @@ npm run visual -- --grep 'component:(article|toc)$'
 - Visual Diffの確認・baseline更新の有無: Visualテストはスクロールバー非表示のため影響なし。未実行。
 - 未確認事項・残課題: `/`、`/blog`、`/works` にも同じ `width: 100vw` があり未修正。
 - 関連コミット・PR:
+
+### 2026-12-08 — 太字の色をキーカラーの変数にする（Issue #11）
+
+- 状態: 検証済み
+- 目的・受け入れ条件: サイトのキーカラー（`--color-key`）を記事の太字と同じオレンジ #e16d00 に揃え、太字もその変数を参照する。
+- 変更内容・対象ファイル: `src/lib/blog.scss` の `.markdown-body strong` の色を `rgb(225, 109, 0)` から `var(--color-key)` に（値は同じ）。変数は `src/app.html` で定義。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `/blog/[blog_id]` の太字。色の値は変わらない。
+- 検証コマンド・結果: 下記Visual参照。
+- Visual Diffの確認・baseline更新の有無: 下記の実行結果を参照。baseline更新なし。
+- 未確認事項・残課題: 記事の地（#252525・#1b1b1b）や本文の灰色はまだ変数化していない。
+- 関連コミット・PR: Issue #11（未コミット）

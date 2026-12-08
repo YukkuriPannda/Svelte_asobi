@@ -58,3 +58,27 @@ npm run visual -- --grep 'component:(card-Claude_Vibe|card-DOPAGAKI-Z|card-drive
 - Visual Diffの確認・baseline更新の有無: `npm run visual` は `.visual/environment.json` の環境不一致（OS 10.0.26300・フォントハッシュ変更）で比較前に停止し未実施。baseline更新なし。
 - 未確認事項・残課題: `min-width`・`overflow-wrap` は全幅に効くが、はみ出さない限り見た目は変わらない想定（Visual 未実施）。実機・Safari未確認。
 - 関連コミット・PR: Issue #4
+
+### 2026-12-08 — サイトのキーカラーを統一する（Issue #11）
+
+- 状態: 検証済み
+- 目的・受け入れ条件: 配色を共通のCSS変数にまとめ、黒地（`--color-ink` #1b1b1b）・生成り白（`--color-paper` #f4efe6）・キーのオレンジ（`--color-key` #e16d00、ブログ記事の太字と同じ色）・差し色の朱（`--color-accent` #e8452c）に揃える。変数は `src/app.html` の `:root` で定義。
+- 変更内容・対象ファイル: `BlogPanel.svelte` の背景を変数化。あわせて `/blog` 一覧（`src/routes/blog/+page.svelte`、作業記録なし）の背景・文字も変数化。
+- props・依存コンポーネントへの影響: propsの変更なし。
+- 影響するページ・表示バリエーション: `/blog` の記事カードと一覧の地。文字が生成り白に変わる。
+- 検証コマンド・結果: `npm run check` は既存エラー2件（clickToCopy）のみ。`npm run build` 成功。`vite preview` とPlaywrightで `/blog`・`/works` のヘッダー背景 rgb(27,27,27)、文字 rgb(244,239,230)、ナビのホバー rgb(255,184,0)（キーを黄にしていた時点の値。後でオレンジ #e16d00 に変更） を確認。
+- Visual Diffの確認・baseline更新の有無: OS更新に合わせ `.visual/environment.json` を再採取し、変更前のコードでbaselineを生成（101件成功、`page:home` の `component:awards` は要素が表示されず失敗）。変更後の比較は100件成功・2件失敗。失敗は `component:awards` と `component:profile` で、profileは変更前のコードでも失敗する（カバー写真の読み込み有無の差）。白→生成り白の差はPlaywrightの色差しきい値（既定0.2）未満のため画像比較では検出されない。ホバー・フォーカス状態はVisual対象外で、計算済みスタイルで確認。baseline更新なし。
+- 未確認事項・残課題: 写真ページの白背景・写真モーダル・BlogDashboardのgrayは対象外のまま。実機未確認。
+- 関連コミット・PR: Issue #11（未コミット）
+
+### 2026-12-08 — ブログ一覧のパネルを地よりわずかに明るい色で塗る（Issue #11）
+
+- 状態: 検証済み
+- 目的・受け入れ条件: `/blog` の外枠のグレーをやめてページと同じ黒地（#1b1b1b）にし、パネルは参考画像の明るさの差（背景#1c1c1c・パネル#2a2a2a）に合わせて `--color-surface` #292929 で塗る。グレー枠案（`--color-line`）は試した後に取りやめた。
+- 変更内容・対象ファイル: `src/app.html` に `--color-surface` を追加。`BlogDashboard.svelte` の `background-color: gray` を削除。`BlogPanel.svelte` の背景を `var(--color-surface)` にし、角の丸みを20pxから10pxに、パネル同士の間隔（上下margin）を30pxから15pxに、日付（h2）の色を `--color-muted` #b5b1aa に、サムネイルを `aspect-ratio: 1` と `object-fit: cover` で正方形（中央で切り抜き）にし、長いタイトルでも縮まないよう `flex-shrink: 0` に。文字の列をパネルの高さに伸ばし、日付を `margin-top: auto` で下端にそろえる。タイトル（h1）は1行に収め、はみ出す分を `text-overflow: ellipsis` で…にする。文字の縮小（タイトル16px・日付13px）とサムネイルの全幅64px化は試した後に取りやめ、タイトル20pt・サムネイル100px（モバイル64px）に戻した。モバイル（600px以下）のタイトルは14ptから16pxにし、`-webkit-line-clamp: 2` で2行まで表示（3行目以降は…）。混在フォントで3行目の上端が覗くため `line-height: 1.4` で行高を固定。日付の表示を「2026年 12月 8日」から `yyyy/MM/dd`（例: 2026/12/08）に。`src/routes/blog/+page.svelte` で一覧を日付の新しい順に並べ替え（共有の `blogPost` は変更せず、日付なしは末尾）。
+- props・依存コンポーネントへの影響: propsの変更なし。
+- 影響するページ・表示バリエーション: `/blog` のみ（全記事カード）。
+- 検証コマンド・結果: 開発サーバーで `/blog` を1440×900で撮影し、パネルの背景が rgb(41,41,41) で地よりわずかに明るいことを確認。`npm run check` は既存エラー2件のみ。
+- Visual Diffの確認・baseline更新の有無: `page:blog` は意図した変更として差分が出る。baseline更新なし。
+- 未確認事項・残課題: モバイル幅は未確認。
+- 関連コミット・PR: Issue #11（未コミット）

@@ -59,3 +59,15 @@ npm run visual -- --grep 'page:home '
 - Visual Diffの確認・baseline更新の有無: 環境不一致のため未実施。
 - 未確認事項・残課題: 375×600 程度の低い画面では、下端の「Tweets by Rhoknov」が切れる。iOS Safari の実機は未確認。
 - 関連コミット・PR: Issue #6（未コミット）
+
+### 2026-12-08 — サイトのキーカラーを統一する（Issue #11）
+
+- 状態: 検証済み
+- 目的・受け入れ条件: 配色を共通のCSS変数にまとめ、黒地（`--color-ink` #1b1b1b）・生成り白（`--color-paper` #f4efe6）・キーのオレンジ（`--color-key` #e16d00、ブログ記事の太字と同じ色）・差し色の朱（`--color-accent` #e8452c）に揃える。変数は `src/app.html` の `:root` で定義。
+- 変更内容・対象ファイル: `src/routes/+page.svelte` の地を #111 から `--color-ink`、文字を生成り白に。
+- props・依存コンポーネントへの影響: propsの変更なし。
+- 影響するページ・表示バリエーション: `/`。地はカバー写真の下なので読み込み前にわずかに明るくなる。
+- 検証コマンド・結果: `npm run check` は既存エラー2件（clickToCopy）のみ。`npm run build` 成功。`vite preview` とPlaywrightで `/blog`・`/works` のヘッダー背景 rgb(27,27,27)、文字 rgb(244,239,230)、ナビのホバー rgb(255,184,0)（キーを黄にしていた時点の値。後でオレンジ #e16d00 に変更） を確認。
+- Visual Diffの確認・baseline更新の有無: OS更新に合わせ `.visual/environment.json` を再採取し、変更前のコードでbaselineを生成（101件成功、`page:home` の `component:awards` は要素が表示されず失敗）。変更後の比較は100件成功・2件失敗。失敗は `component:awards` と `component:profile` で、profileは変更前のコードでも失敗する（カバー写真の読み込み有無の差）。白→生成り白の差はPlaywrightの色差しきい値（既定0.2）未満のため画像比較では検出されない。ホバー・フォーカス状態はVisual対象外で、計算済みスタイルで確認。baseline更新なし。
+- 未確認事項・残課題: 写真ページの白背景・写真モーダル・BlogDashboardのgrayは対象外のまま。実機未確認。
+- 関連コミット・PR: Issue #11（未コミット）

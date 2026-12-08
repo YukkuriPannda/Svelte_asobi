@@ -27,8 +27,8 @@
 	.page {
 		width: 100vw;
 		min-height: 100vh;
-		background: #1b1b1b;
-		color: white;
+		background: var(--color-ink);
+		color: var(--color-paper);
 	}
 
 	.gallery {

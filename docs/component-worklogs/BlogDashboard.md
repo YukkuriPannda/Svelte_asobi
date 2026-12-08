@@ -50,3 +50,15 @@ npm run visual -- --grep 'component:(dashboard)$'
 - Visual Diffの確認・baseline更新の有無: `npm run visual` は `.visual/environment.json` の環境不一致（OS 10.0.26300・フォントハッシュ変更）で比較前に停止し未実施。baseline更新なし。
 - 未確認事項・残課題: Visual 未実施。実機・Safari未確認。
 - 関連コミット・PR: Issue #4
+
+### 2026-12-08 — ブログ一覧のパネルを地よりわずかに明るい色で塗る（Issue #11）
+
+- 状態: 検証済み
+- 目的・受け入れ条件: `/blog` の外枠のグレーをやめてページと同じ黒地（#1b1b1b）にし、パネルは参考画像の明るさの差（背景#1c1c1c・パネル#2a2a2a）に合わせて `--color-surface` #292929 で塗る。グレー枠案（`--color-line`）は試した後に取りやめた。
+- 変更内容・対象ファイル: `src/app.html` に `--color-surface` を追加。`BlogDashboard.svelte` の `background-color: gray` を削除。`BlogPanel.svelte` の背景を `var(--color-surface)` にし、角の丸みを20pxから10pxに、パネル同士の間隔（上下margin）を30pxから15pxに、日付（h2）の色を `--color-muted` #b5b1aa に、サムネイルを `aspect-ratio: 1` と `object-fit: cover` で正方形（中央で切り抜き）にし、長いタイトルでも縮まないよう `flex-shrink: 0` に。文字の列をパネルの高さに伸ばし、日付を `margin-top: auto` で下端にそろえる。タイトル（h1）は1行に収め、はみ出す分を `text-overflow: ellipsis` で…にする。文字の縮小（タイトル16px・日付13px）とサムネイルの全幅64px化は試した後に取りやめ、タイトル20pt・サムネイル100px（モバイル64px）に戻した。モバイル（600px以下）のタイトルは14ptから16pxにし、`-webkit-line-clamp: 2` で2行まで表示（3行目以降は…）。混在フォントで3行目の上端が覗くため `line-height: 1.4` で行高を固定。日付の表示を「2026年 12月 8日」から `yyyy/MM/dd`（例: 2026/12/08）に。`src/routes/blog/+page.svelte` で一覧を日付の新しい順に並べ替え（共有の `blogPost` は変更せず、日付なしは末尾）。
+- props・依存コンポーネントへの影響: propsの変更なし。
+- 影響するページ・表示バリエーション: `/blog` のみ（全記事カード）。
+- 検証コマンド・結果: 開発サーバーで `/blog` を1440×900で撮影し、パネルの背景が rgb(41,41,41) で地よりわずかに明るいことを確認。`npm run check` は既存エラー2件のみ。
+- Visual Diffの確認・baseline更新の有無: `page:blog` は意図した変更として差分が出る。baseline更新なし。
+- 未確認事項・残課題: モバイル幅は未確認。
+- 関連コミット・PR: Issue #11（未コミット）

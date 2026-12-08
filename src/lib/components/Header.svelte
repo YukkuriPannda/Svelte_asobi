@@ -29,10 +29,10 @@
 		align-items: center;
 		vertical-align: middle;
 		height: fit-content;
-		color: white;
+		color: var(--color-paper);
 	}
 	.Header {
-		background-color: #1b1b1b;
+		background-color: var(--color-ink);
 		z-index: 100;
 	}
 	.Header .BasicButtons {
@@ -51,6 +51,14 @@
 		justify-content: center;
 		align-items: center;
 		height: 100%;
+	}
+	.BasicButtons a:hover,
+	.BasicButtons a:focus-visible {
+		color: var(--color-key);
+	}
+	.Button a:focus-visible {
+		outline: 2px solid var(--color-key);
+		outline-offset: 2px;
 	}
 	.HomeButton {
 		margin: 30px 20px;
