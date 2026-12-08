@@ -3,6 +3,11 @@ export function photoThumbnailUrl(id: string): string {
 	return `/photo-thumbnails/${encodeURIComponent(filename)}`;
 }
 
+export function photoCoverUrl(id: string): string {
+	const filename = `${encodeURIComponent(id)}.webp`;
+	return `/photo-cover/${encodeURIComponent(filename)}`;
+}
+
 export function photoOgImageUrl(id: string): string {
 	const filename = `${encodeURIComponent(id)}.jpg`;
 	return `/photo-og/${encodeURIComponent(filename)}`;
