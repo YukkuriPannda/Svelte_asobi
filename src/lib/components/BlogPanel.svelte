@@ -12,25 +12,26 @@
 	<div>
 		<h1><a href="/blog/{id}">{title}</a></h1>
 		<h2>
-			{new Date(date).getFullYear().toString()}年
-			{(new Date(date).getMonth()+1).toString()}月
-			{new Date(date).getDate()}日
+			{new Date(date).getFullYear()}/{String(new Date(date).getMonth() + 1).padStart(2, '0')}/{String(new Date(date).getDate()).padStart(2, '0')}
 		</h2>
 	</div>
 </div>
 
 <style>
 	.main {
-		background-color: #1b1b1b;
+		background-color: var(--color-surface);
 		padding: 20px;
-		border-radius: 20px;
+		border-radius: 10px;
 		display: flex;
 		font-family: 'Courier New', Courier, monospace;
 		align-items: flex-start;
-		margin: 30px 0px;
+		margin: 15px 0px;
 	}
 	.main > img {
 		width: 100px;
+		aspect-ratio: 1;
+		object-fit: cover;
+		flex-shrink: 0;
 		margin-right: 20px;
 		margin-top: 0px;
 		margin-bottom: auto;
@@ -39,11 +40,23 @@
 		font-size: 20pt;
 		margin-bottom: 20px;
 		font-weight: bold;
+		/* 1行に収まらないタイトルは…で省略する */
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.main > div > h2 {
+		color: var(--color-muted);
+		/* 日付はパネルの下端にそろえる */
+		margin-top: auto;
 	}
 	/* 長い日付・タイトルで枠からはみ出さないよう、縮められるようにする */
 	.main > div {
 		min-width: 0;
 		overflow-wrap: anywhere;
+		align-self: stretch;
+		display: flex;
+		flex-direction: column;
 	}
 	@media (max-width: 600px) {
 		.main > img {
@@ -51,7 +64,15 @@
 			margin-right: 12px;
 		}
 		.main > div > h1 {
-			font-size: 14pt;
+			font-size: 16px;
+			/* スマホは2行まで表示し、それ以上は…で省略する */
+			white-space: normal;
+			/* 行高が混在フォントで揺れると3行目の上端が覗くので固定する */
+			line-height: 1.4;
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 2;
+			line-clamp: 2;
 		}
 	}
 </style>

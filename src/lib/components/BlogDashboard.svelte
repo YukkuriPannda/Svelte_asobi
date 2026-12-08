@@ -21,7 +21,6 @@
 		margin: 0px auto;
 		padding: 20px;
 		width: 60%;
-		background-color: gray;
 		min-height: 100vh;
 	}
 	@media (max-width: 600px) {
