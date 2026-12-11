@@ -2,6 +2,10 @@
 	// ホームのカバー写真（object-fit: cover）を色付きのドットにして、targets の中のSVGの形と文字の形の周りだけにぼんやり見せる。
 	// 写真全体のドット画像を一度描き、形を太らせてぼかしたシルエットで毎フレーム切り抜く。形の位置・変形・不透明度に追従する。
 	import { onDestroy, onMount } from 'svelte';
+	import { LEVELS } from '$lib/halftone/common';
+	import { cachedImage, uploadLevels, type PreparedImage } from '$lib/halftone/image';
+	import { DOT_SCALE } from '$lib/halftone/scroll';
+	import { createHalftoneProgram } from '$lib/halftone/shader';
 
 	/** 読み込み済みのカバー写真（同一オリジン） */
 	export let img: HTMLImageElement;
@@ -28,32 +32,48 @@
 	let sil: HTMLCanvasElement;
 	let blurred: HTMLCanvasElement;
 	const paths = new WeakMap<Element, Path2D | null>();
+	let prepared: PreparedImage | undefined;
+	let halftone: { canvas: HTMLCanvasElement; gl: WebGL2RenderingContext; program: WebGLProgram } | undefined;
+	let destroyed = false;
 
+	/** 写真全体のドット画像（dots）を作り直す。ドットは /photo と同じ WebGL のハーフトーン（src/lib/halftone/）で描く */
 	function draw() {
 		const parent = canvas.parentElement;
-		if (!parent || !img.naturalWidth) return;
+		if (!parent || !prepared || !halftone) return;
 		const dpr = Math.min(devicePixelRatio || 1, 2);
 		width = parent.clientWidth;
 		height = parent.clientHeight;
-		canvas.width = dots.width = Math.round(width * dpr);
-		canvas.height = dots.height = Math.round(height * dpr);
+		canvas.width = dots.width = halftone.canvas.width = Math.round(width * dpr);
+		canvas.height = dots.height = halftone.canvas.height = Math.round(height * dpr);
 		sil.width = blurred.width = Math.ceil(width * S);
 		sil.height = blurred.height = Math.ceil(height * S);
-		const cols = Math.ceil(width / cellPx);
-		const rows = Math.ceil(height / cellPx);
-		// object-fit: cover と同じ切り抜きで、1セル1ピクセルまで縮めて平均色を取る
-		const scale = Math.max(cols / img.naturalWidth, rows / img.naturalHeight);
-		const small = document.createElement('canvas');
-		small.width = cols;
-		small.height = rows;
-		const sctx = small.getContext('2d', { willReadFrequently: true });
+
+		// object-fit: cover と同じ切り抜き（表示領域は canvas からはみ出す。左下原点の device px）
+		const { imageSize, textureSize } = prepared;
+		const fit = Math.max(canvas.width / imageSize.width, canvas.height / imageSize.height);
+		const rectWidth = imageSize.width * fit;
+		const rectHeight = imageSize.height * fit;
+		const { gl, program } = halftone;
+		const uniform = (name: string) => gl.getUniformLocation(program, name);
+		gl.viewport(0, 0, canvas.width, canvas.height);
+		gl.clearColor(0, 0, 0, 0);
+		gl.clear(gl.COLOR_BUFFER_BIT);
+		gl.uniform4f(uniform('u_rect'), (canvas.width - rectWidth) / 2, (canvas.height - rectHeight) / 2, rectWidth, rectHeight);
+		gl.uniform1f(uniform('u_texScale'), textureSize.width / rectWidth);
+		// スクロールモードの前線を全体に行き渡らせ、格子を cellPx に固定する
+		gl.uniform1f(uniform('u_progress'), 1);
+		gl.uniform1f(uniform('u_width'), 1);
+		gl.uniform1f(uniform('u_minCell'), cellPx * dpr);
+		gl.uniform1f(uniform('u_maxCell'), cellPx * dpr);
+		gl.uniform1f(uniform('u_levels'), LEVELS);
+		gl.uniform1f(uniform('u_dotScale'), DOT_SCALE);
+		gl.uniform1f(uniform('u_transparent'), 1);
+		gl.uniform1f(uniform('u_maxLod'), prepared.levels.length - 1);
+		gl.uniform1i(uniform('u_tex'), 0);
+		gl.drawArrays(gl.TRIANGLES, 0, 3);
+
 		const ctx = dots.getContext('2d');
-		if (!sctx || !ctx) return;
-		sctx.imageSmoothingQuality = 'high';
-		const w = img.naturalWidth * scale;
-		const h = img.naturalHeight * scale;
-		sctx.drawImage(img, (cols - w) / 2, (rows - h) / 2, w, h);
-		const data = sctx.getImageData(0, 0, cols, rows).data;
+		if (!ctx) return;
 		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 		// ドットのすき間は、ぼかしたカバー写真を暗くしたもの（ドットを浮かせる。cover と同じ切り抜きで、端が透けないよう少し大きめに描く）
 		const cover = Math.max(width / img.naturalWidth, height / img.naturalHeight);
@@ -63,20 +83,9 @@
 		ctx.filter = `blur(${backdropBlurPx}px) brightness(0.5)`;
 		ctx.drawImage(img, (width - bw) / 2, (height - bh) / 2, bw, bh);
 		ctx.filter = 'none';
-		for (let y = 0; y < rows; y++) {
-			for (let x = 0; x < cols; x++) {
-				const i = (y * cols + x) * 4;
-				const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
-				const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-				// 明るい所ほど大きい円（半径 = 0.3535 × セル × √輝度。HalftonePhoto の半分）
-				const radius = 0.3535 * cellPx * Math.sqrt(lum);
-				if (radius < 0.3) continue;
-				ctx.fillStyle = `rgb(${r},${g},${b})`;
-				ctx.beginPath();
-				ctx.arc((x + 0.5) * cellPx, (y + 0.5) * cellPx, radius, 0, Math.PI * 2);
-				ctx.fill();
-			}
-		}
+		// WebGL の描画バッファは同じタスクのうちに写す（preserveDrawingBuffer なし）
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.drawImage(halftone.canvas, 0, 0);
 		lastKey = '';
 	}
 
@@ -203,8 +212,19 @@
 		ctx.globalCompositeOperation = 'source-over';
 	}
 
-	onMount(() => {
+	onMount(async () => {
 		[dots, sil, blurred] = [0, 1, 2].map(() => document.createElement('canvas'));
+		try {
+			const glCanvas = document.createElement('canvas');
+			halftone = { canvas: glCanvas, ...createHalftoneProgram(glCanvas) };
+			prepared = await cachedImage(img.currentSrc || img.src);
+			if (destroyed) return;
+			uploadLevels(halftone.gl, halftone.gl.createTexture()!, prepared.levels);
+		} catch (error) {
+			// WebGL2 や画像の取得が使えなければドットは出さない（カバー写真はそのまま見える）
+			console.warn('CoverHalftone: effect disabled', error);
+			return;
+		}
 		draw();
 		resizeObserver = new ResizeObserver(draw);
 		if (canvas.parentElement) resizeObserver.observe(canvas.parentElement);
@@ -212,8 +232,10 @@
 	});
 
 	onDestroy(() => {
+		destroyed = true;
 		cancelAnimationFrame(frame);
 		resizeObserver?.disconnect();
+		halftone?.gl.getExtension('WEBGL_lose_context')?.loseContext();
 	});
 </script>
 
