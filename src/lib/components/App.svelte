@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Canvas } from '@threlte/core';
 	import { clickToCopy } from './clickToCopy';
+	import ActivityHeatmap from './ActivityHeatmap.svelte';
 	import { onMount } from 'svelte';
 	// インラインで埋め込み、ビジュアルテストの animations: 'disabled' で完成形に止まるようにする
 	import logo from '../../../static/RhoknovLogoAnimated.svg?raw';
@@ -96,8 +97,9 @@
 			<p>KLOUD Hackathon#3 Excellence Award</p>
 		</div>
 	</div>
-	
-	
+	<div class="Activity info">
+		<ActivityHeatmap />
+	</div>
 </div>
 
 <style lang="scss">
@@ -106,6 +108,17 @@
 		width: auto;
 		position: relative;
 		z-index: 0;
+		/* ホームの縦並びで、ヘッダーを除いた高さに縮める（スクロール領域の下端を画面内に収める） */
+		min-height: 0;
+	}
+	/* 表示後は中身だけをスクロールする。カバー写真とドット（ホームの .cover / canvas）は動かない */
+	div.Body.revealed {
+		overflow-y: auto;
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-muted) transparent;
+	}
+	.Activity {
+		padding-bottom: 40px;
 	}
 	.RhoknovLogo {
 		vertical-align: middle;
@@ -149,17 +162,19 @@
 		}
 	}
 	
+	/* 両端のアイコンをヒートマップのパネル（ActivityHeatmap の .panel）の左右端にそろえる */
 	.icons {
 		display: flex;
+		justify-content: space-between;
 		margin:30px auto;
 		height: 50px;
-		padding: 10px;
-		width: fit-content;
+		padding: 10px 0;
+		width: calc(100% - 40px);
+		max-width: 480px;
 	}
 	.icons div {
 		height: 30px;
 		width: 30px;
-		margin: 0px 30px;
 	}
 	.icons div img {
 		height: 30px;

@@ -40,6 +40,11 @@
 					"id": "awards",
 					"selector": ".Awards",
 					"source": "src/lib/components/App.svelte"
+				},
+				{
+					"id": "activity",
+					"selector": ".Activity",
+					"source": "src/lib/components/ActivityHeatmap.svelte"
 				}
 			]
 		},
