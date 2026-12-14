@@ -25,7 +25,7 @@
 		<img class="cover" class:loaded={coverLoaded} src={cover} alt="" bind:this={coverImg} on:load={() => (coverLoaded = true)} />
 		{#if coverLoaded}
 			<!-- ロゴとテキストの周りだけ、カバー写真をぼんやりドットにする -->
-			<CoverHalftone img={coverImg} targets=".RhoknovLogo .logo, .info" />
+			<CoverHalftone img={coverImg} targets=".RhoknovLogo .logo, .info" boxes=".Activity .panel" />
 		{/if}
 	{/if}
 	<Header />

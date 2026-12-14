@@ -86,8 +86,7 @@
 		max-width: 480px;
 		margin: 0 auto;
 		padding: 16px;
-		background: color-mix(in srgb, var(--color-surface) 60%, transparent);
-		backdrop-filter: blur(12px);
+		/* 背景はホームの CoverHalftone が箱の形のドット（ぼかした写真の上）で描く */
 		border-radius: 12px;
 		position: relative;
 		color: var(--color-paper);
