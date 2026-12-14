@@ -102,3 +102,12 @@ npm run visual -- --grep 'component:(profile|awards)$'
 - 変更内容: `.icons` の幅を `fit-content` から、パネルと同じ `calc(100% - 40px)`（最大 480px）に変えた。`justify-content: space-between` で両端に寄せ、アイコンごとの左右 margin 30px と横の padding をなくした。高さ（50px + 上下 padding 10px）はそのまま。
 - 検証コマンド・結果: dev server（1280px・390px幅）で左右の端の位置を測り、パネルと一致した（1280px は 400/880、390px は 20/370）。`npm run check` は既存のエラー2件だけ。`npm run visual -- --grep 'page:home '` では `full-page` と `profile` の2件だけに差分が出た。actual を確かめてから baseline を更新し、再実行で 5/5 成功。
 - 未確認事項・残課題: テスト環境では destyle が読めず、メールの `button` に初期スタイルが付いて右に少しはみ出す（前からの環境差）。
+
+### 2026-12-14 ホームの下端のドットの帯の分だけ下の余白を広げる
+
+- `.Activity` の `padding-bottom` を `calc(var(--fade-height, 0px) + 40px)` にした。`--fade-height` はホーム（`src/routes/+page.svelte`）が渡す、下端をドットに崩す帯の高さ。ホーム以外で使われたときは今までどおり 40px。
+
+### 2026-12-14 ヒートマップの下の余白を 128px にする
+
+- 依頼により、`.Activity` の `padding-bottom` を `calc(var(--fade-height, 0px) + 40px)`（220px）から固定の 128px にした。ホームの下端のドットの帯（180px）よりも小さい。そのため、下までスクロールしても、パネルの下の 52px ほどはドットに崩れたままになる。
+- 確認: `npm run visual -- --grep 'page:home '` で `component:activity` の高さが変わった（パネル 285px + 余白 128px）。意図した変更なので基準画像を更新し、5件とも通った。

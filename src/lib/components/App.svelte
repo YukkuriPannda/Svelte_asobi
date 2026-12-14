@@ -118,7 +118,7 @@
 		scrollbar-color: var(--color-muted) transparent;
 	}
 	.Activity {
-		padding-bottom: 40px;
+		padding-bottom: 128px;
 	}
 	.RhoknovLogo {
 		vertical-align: middle;
