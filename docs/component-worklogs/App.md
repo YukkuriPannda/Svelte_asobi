@@ -81,3 +81,33 @@ npm run visual -- --grep 'component:(profile|awards)$'
 - 影響するページ・表示バリエーション: `home`。CoverHalftone の文字のドットは残るアイコン・受賞の文字に掛かる。
 - 検証コマンド・結果: `npm run check`、1280×800でreveal後のスクリーンショット。
 - Visual Diffの確認・baseline更新の有無: 固定環境の不一致で未実行。`home` のbaselineは更新が必要になる見込み。
+
+### 2026-12-10 活動量ヒートマップを追加（Issue #15）
+
+- 変更内容: 受賞歴の下に `<div class="Activity info"><ActivityHeatmap /></div>` を追加した。詳細は [ActivityHeatmap](ActivityHeatmap.md)。
+- 影響するページ・表示バリエーション: `home`。Visual 対象 `activity` を manifest に追加。
+- 検証コマンド・結果: [ActivityHeatmap](ActivityHeatmap.md) を参照。
+
+### 2026-12-10 表示後は中身だけをスクロールする
+
+- 目的: 情報を表示した後、下へスクロールしたら、背景（カバー写真とドット）は動かさずに各要素だけを動かす（ユーザー依頼）。
+- 変更内容: `.Body` に `min-height: 0` を追加し、ヘッダーを除いた高さに収めた。`.Body.revealed` を `overflow-y: auto`（細いスクロールバー、色は `--color-muted`）にした。カバー写真と CoverHalftone の canvas は `.home` に置いたままなので動かない。CoverHalftone は毎フレーム要素の位置を読むため、ドットはスクロールした要素についてくる。表示前は今までどおりスクロールしない。
+- 影響するページ・表示バリエーション: `home`。中身が画面に収まる高さではスクロールバーは出ない。
+- 検証コマンド・結果: 開発サーバー＋Playwright で 1280×720（ホイール）と 390×664 で、表示後にホイールで `.Body` が最後までスクロールし（`scrollTop` 122 / 178）、ページ自体の `scrollY` とカバー写真の位置は0のままを確認。スクリーンショットでドットが要素の周りについてくることを目視。`npm run visual -- --grep 'page:home '` 5/5 成功。
+- 未確認事項・残課題: 実機のタッチスクロール（iOS の慣性スクロール）。上へ戻したときにロゴを大きく戻す動きは未実装のまま。
+
+### 2026-12-11 SNSアイコンの両端をヒートマップのパネルにそろえる
+
+- 目的: SNSアイコンの左右の端を、ヒートマップのパネルの横幅とそろえる（ユーザー依頼）。
+- 変更内容: `.icons` の幅を `fit-content` から、パネルと同じ `calc(100% - 40px)`（最大 480px）に変えた。`justify-content: space-between` で両端に寄せ、アイコンごとの左右 margin 30px と横の padding をなくした。高さ（50px + 上下 padding 10px）はそのまま。
+- 検証コマンド・結果: dev server（1280px・390px幅）で左右の端の位置を測り、パネルと一致した（1280px は 400/880、390px は 20/370）。`npm run check` は既存のエラー2件だけ。`npm run visual -- --grep 'page:home '` では `full-page` と `profile` の2件だけに差分が出た。actual を確かめてから baseline を更新し、再実行で 5/5 成功。
+- 未確認事項・残課題: テスト環境では destyle が読めず、メールの `button` に初期スタイルが付いて右に少しはみ出す（前からの環境差）。
+
+### 2026-12-14 ホームの下端のドットの帯の分だけ下の余白を広げる
+
+- `.Activity` の `padding-bottom` を `calc(var(--fade-height, 0px) + 40px)` にした。`--fade-height` はホーム（`src/routes/+page.svelte`）が渡す、下端をドットに崩す帯の高さ。ホーム以外で使われたときは今までどおり 40px。
+
+### 2026-12-14 ヒートマップの下の余白を 128px にする
+
+- 依頼により、`.Activity` の `padding-bottom` を `calc(var(--fade-height, 0px) + 40px)`（220px）から固定の 128px にした。ホームの下端のドットの帯（180px）よりも小さい。そのため、下までスクロールしても、パネルの下の 52px ほどはドットに崩れたままになる。
+- 確認: `npm run visual -- --grep 'page:home '` で `component:activity` の高さが変わった（パネル 285px + 余白 128px）。意図した変更なので基準画像を更新し、5件とも通った。

@@ -71,3 +71,28 @@ npm run visual -- --grep 'page:home '
 - Visual Diffの確認・baseline更新の有無: OS更新に合わせ `.visual/environment.json` を再採取し、変更前のコードでbaselineを生成（101件成功、`page:home` の `component:awards` は要素が表示されず失敗）。変更後の比較は100件成功・2件失敗。失敗は `component:awards` と `component:profile` で、profileは変更前のコードでも失敗する（カバー写真の読み込み有無の差）。白→生成り白の差はPlaywrightの色差しきい値（既定0.2）未満のため画像比較では検出されない。ホバー・フォーカス状態はVisual対象外で、計算済みスタイルで確認。baseline更新なし。
 - 未確認事項・残課題: 写真ページの白背景・写真モーダル・BlogDashboardのgrayは対象外のまま。実機未確認。
 - 関連コミット・PR: Issue #11（未コミット）
+
+### 2026-12-14 画面の下端に来た要素をドットに崩して消す
+
+- `.home` の下端 80px を、45° の格子（8px）のドットが下へ行くほど小さくなる帯にした。SVG のドットを `mask-image` で横に並べ、その上は隙間なく見せる。
+- マスクをかけるのは、スクロールする中身（App の `.Body`）と、その周りのドット（CoverHalftone の canvas）。下に敷いたカバー写真は崩さない。
+- 帯の高さを CSS 変数 `--fade-height` で App に渡し、`.Activity` の下の余白を広げた。下までスクロールするとパネル全体が帯の上に出る。
+- 確認: Chromium で 1280×720 と 390×664 を撮影。帯にかかったヒートマップがドットに崩れることを拡大して確かめた。`npm run check` のエラーは前からある2件だけ。
+- `npm run visual -- --grep 'page:home '` では `component:activity` が変わった。理由は2つ（下の余白が増えたこと、前回のパネルのぼかし2倍）。どちらも意図した変更なので、その基準画像だけを更新した。更新後は5件とも通る。
+- 実機の Safari では未確認。`-webkit-mask-*` は付けてある。
+
+### 2026-12-14 下端のドットの帯を2倍の高さにする
+
+- 依頼により `FADE_HEIGHT` を 80 から 160 にした。App の `.Activity` の下の余白も `--fade-height` に合わせて広がる（下までスクロールした位置で、パネルの下端が帯の上端に来る）。
+- 確認: Chromium の 1280×720 で撮影した。下までスクロールすると `.Activity` の下端（余白込み）が画面の下端にそろう。`npm run visual -- --grep 'page:home '` は、`component:activity` の差が余白の増加だけだったので、その基準画像を更新した。更新後は5件とも通る。
+
+### 2026-12-14 下端の帯にぼかしも重ねる
+
+- `.home` の一番上（z-index 1）に `.fade-blur` を置いた。高さは `--fade-height`（160px）で、`backdrop-filter: blur(8px)` をかけ、`mask-image: linear-gradient(transparent, #000)` で下へ行くほど強くぼかす。下のカバー写真ごとぼける。操作の邪魔にならないよう `pointer-events: none` にした。
+- 確認: Chromium の 1280×720（2倍の解像度）で、重ねたときと外したときを撮り比べた。下へ行くほどドットと文字がぼけるのを確かめた。`npm run check` のエラーは前からある2件だけ。`npm run visual -- --grep 'page:home '` では `full-page` に差が出た。差は下端の帯の中の「365」と「MON」がぼけたことだけだったので、基準画像を更新した。1回目の更新はロゴのアニメーションの途中を撮ってしまい、次の比較で失敗した。撮り直した基準画像の中身を目で確かめ、その後2回続けて5件とも通った。
+- 実機の Safari では未確認。`-webkit-backdrop-filter` は付けてある。
+
+### 2026-12-14 ドットに崩し始める位置を 20px 上げる
+
+- 依頼により `FADE_HEIGHT` を 160 から 180 にした。ドットの帯は下端から 180px で、`.fade-blur` のぼかしは今までどおり下端から 160px（`calc(var(--fade-height) - 20px)`）。App の `.Activity` の下の余白も 20px 広がる。
+- 確認: `npm run visual -- --grep 'page:home '` で `full-page`（帯の中の「365」「MON」）と `component:activity`（余白が 20px 増えた）に差が出た。どちらも意図した変更なので、基準画像を更新した。`full-page` の基準画像は目で確かめた。その後2回続けて5件とも通った。

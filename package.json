@@ -6,11 +6,10 @@
     "dev": "concurrently \"npm:dev:svelte\" \"npm:dev:parse-data\"",
     "dev:parse-data": "npx tsx ./scripts/PostDataPaser.ts",
     "dev:svelte": "vite dev",
-    "build": "npm run check:photo-thumbnails && npm run check:photo-cover && npm run build:parse-data && npm run check:photo-og && svelte-kit sync && vite build",
+    "build": "npm run check:photo-thumbnails && npm run check:photo-cover && npm run build:parse-data && npm run build:activity && npm run check:photo-og && svelte-kit sync && vite build",
     "build:svelte": "npm run check:photo-thumbnails && npm run check:photo-cover && npm run check:photo-og && vite build",
     "build:parse-data": "npx tsx ./scripts/PostDataPaser.ts",
     "photos:thumbnails": "node ./scripts/photo-thumbnails.mjs generate",
-
     "photos:cover": "node ./scripts/photo-thumbnails.mjs generate cover",
     "photos:og": "node ./scripts/photo-og.mjs",
     "check:photo-thumbnails": "node ./scripts/photo-thumbnails.mjs check",
@@ -24,7 +23,8 @@
     "visual": "playwright test",
     "test:photos-template": "node --test ./tests/photo-template.test.mjs",
     "visual:update": "playwright test --update-snapshots=all",
-    "visual:report": "playwright show-report .visual/report"
+    "visual:report": "playwright show-report .visual/report",
+    "build:activity": "node ./scripts/github-activity.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1",

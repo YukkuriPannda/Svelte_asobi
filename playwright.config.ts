@@ -29,7 +29,8 @@ export default defineConfig({
 		locale: 'ja-JP',
 		timezoneId: 'Asia/Tokyo',
 		colorScheme: 'light',
-		reducedMotion: 'reduce',
+		// reducedMotion は use 直下では効かないため contextOptions に置く
+		contextOptions: { reducedMotion: 'reduce' },
 		serviceWorkers: 'block',
 		headless: true,
 		trace: 'retain-on-failure'
