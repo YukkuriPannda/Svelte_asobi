@@ -16,6 +16,10 @@
 			--color-surface: #292929;
 			--color-muted: #b5b1aa;
 		}
+		/* ページごとに body のフォントを変えると、移動してもCSSが残って移動元のフォントになるため、ここで一度だけ決める */
+		body {
+			font-family: 'Courier New', Courier, monospace;
+		}
 	</style>
 	%sveltekit.head%
 </head>
