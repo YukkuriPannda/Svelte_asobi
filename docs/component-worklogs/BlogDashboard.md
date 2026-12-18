@@ -62,3 +62,12 @@ npm run visual -- --grep 'component:(dashboard)$'
 - Visual Diffの確認・baseline更新の有無: `page:blog` は意図した変更として差分が出る。baseline更新なし。
 - 未確認事項・残課題: モバイル幅は未確認。
 - 関連コミット・PR: Issue #11（未コミット）
+
+### 2026-12-18 — 一覧の横幅を50%にする
+
+- 状態: 実装
+- 目的・受け入れ条件: 依頼「どっちも横幅を50%にして」。ブログ一覧と記事ページの横幅をそろえて50%にする。
+- 変更内容・対象ファイル: `BlogDashboard.svelte` の `.main` を `width: 60%` → `50%`。記事ページ（`src/lib/blog.scss`）も同時に50%にした（route-blog-detail の記録を参照）。600px以下は従来どおり `width: auto`。
+- 影響するページ・表示バリエーション: `/blog`（601px以上）。
+- 検証コマンド・結果: `vite dev` とPlaywrightで、1280px幅で一覧・記事とも左端320px・幅640pxにそろうこと、390px幅は変わらず横はみ出しがないことを確認。
+- 関連コミット・PR: 未コミット

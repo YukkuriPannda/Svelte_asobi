@@ -104,3 +104,25 @@ npm run visual -- --grep 'component:(article|toc)$'
 - Visual Diffの確認・baseline更新の有無: 下記の実行結果を参照。baseline更新なし。
 - 未確認事項・残課題: 記事の地（#252525・#1b1b1b）や本文の灰色はまだ変数化していない。
 - 関連コミット・PR: Issue #11（未コミット）
+
+### 2026-12-18 — 記事ページのスタイルをブログ一覧に合わせる
+
+- 状態: 実装
+- 目的・受け入れ条件: 依頼「ブログ本文のスタイルをブログ一覧に合わせてほしい」。地・パネル・文字の色、フォント、角丸、幅を `/blog`（BlogDashboard / BlogPanel）と同じにする。
+- 変更内容・対象ファイル:
+  - `src/routes/blog/[blog_id]/+page.svelte`: `github-markdown-css`（OSの配色設定で切り替わる版）を `github-markdown-css/github-markdown-dark.css` に変更。ライトモードのOSでは見出し・日付・目次の見出しが黒文字（rgb(31,35,40)）になり、地の黒に埋もれて読めなかった。
+  - `src/lib/blog.scss`: 地 #252525→`--color-ink`、本文パネル #1b1b1b→`--color-surface`、角丸 20px→10px、幅 40%→60%（一覧と同じ）、文字 #fff / rgb(206,206,206)→`--color-paper`、`font-family: sans-serif` を削除し Courier New（サイト共通）を継承。日付は一覧と同じ `--color-muted` で背景なし。目次の地は `--color-ink`、目次のリンクは生成り白でホバー時にキーのオレンジ。本文中のリンクはキーのオレンジ。アフィリエイト表記は `--color-muted`。github-markdown-dark.css は色を変数でなく直接書いているため、`.markdown-body` の `color` と `a` を直接上書きしている。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `/blog/[blog_id]` の全記事。コードブロック（`pre`）の地は github のダーク配色（#151b23）のまま。
+- 検証コマンド・結果: `npm run check` は既存エラー2件のみ。`vite dev` とPlaywrightで `/blog/Claude_Vibe` をライト・ダーク両方の配色設定で開き、見出し・本文・目次の文字色が rgb(244,239,230)、フォントが Courier New になること、`/blog/LogicoolSignatureM750` の本文リンクが rgb(225,109,0) になることを確認。1280×900 と 390×844 で撮影し、横はみ出しなし（scrollWidth 1280 / 390）。
+- Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
+- 未確認事項・残課題: 他の記事の画像・iframe・表など個別要素の見た目は未確認。実機未確認。
+- 関連コミット・PR: 未コミット
+
+### 2026-12-18 — 記事の横幅を50%にする
+
+- 状態: 実装
+- 目的・受け入れ条件: 依頼「どっちも横幅を50%にして」。一覧（BlogDashboard）と同じ50%にする。
+- 変更内容・対象ファイル: `src/lib/blog.scss` の `.markdown-body` を `width: 60%` → `50%`。1080px以下は従来どおり `width: 95%`。
+- 検証コマンド・結果: 1280px幅で一覧と同じ左端320px・幅640pxになることをPlaywrightで確認。390px幅は変わらない。
+- 関連コミット・PR: 未コミット

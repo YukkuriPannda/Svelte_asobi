@@ -20,7 +20,7 @@
 	.main {
 		margin: 0px auto;
 		padding: 20px;
-		width: 60%;
+		width: 50%;
 		min-height: 100vh;
 	}
 	@media (max-width: 600px) {
