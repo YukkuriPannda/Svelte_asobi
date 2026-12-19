@@ -1,7 +1,78 @@
-<script>
+<script context="module">
+	/** ヘッダーはページごとに作り直されるので、前のページの線の形をここに残し、そこから次のタブへ動かす */
+	/** @typedef {{ l: number, r: number, t: number }} Shape */
+	/** @type {Shape | null} */
+	let last = null;
 </script>
 
-<div class="Header" data-visual-id="header">
+<script>
+	import { onMount } from 'svelte';
+	import { tweened } from 'svelte/motion';
+	import { page } from '$app/stores';
+	import { cubicBezier } from '$lib/cubicBezier';
+
+	const TABS = ['/blog', '/works', '/photo'];
+	/** 枠と中身（アイコン・テキスト）のすき間、角の丸み（px） */
+	const PAD_X = 12;
+	const PAD_TOP = 10;
+	const RADIUS = 8;
+
+	/** @type {Record<string, HTMLAnchorElement>} */
+	const links = {};
+	/** @type {HTMLDivElement} */
+	let header;
+	let width = 0;
+	let height = 0;
+	let mounted = false;
+
+	// 記事ページ（/blog/xxx）でも blog タブを選択中にする。ホームは選択中のタブなし
+	$: active = TABS.find((h) => $page.url.pathname === h || $page.url.pathname.startsWith(h + '/'));
+
+	/** 線の形。l / r は枠の左右、t は枠の上端（ヘッダーの左上が原点）。t が下端と同じなら枠なし */
+	const shape = tweened(/** @type {Shape | null} */ (last), { duration: 400, easing: cubicBezier([0.7, 0, 0.2, 1]) });
+	shape.subscribe((v) => v && (last = v));
+
+	/** @returns {Shape} */
+	function target() {
+		const h = header.getBoundingClientRect();
+		const bottom = h.height - 0.5;
+		// 選択中のタブが無ければ、前の位置のまま枠を下端まで沈める
+		if (!active) return { l: last?.l ?? 0, r: last?.r ?? 0, t: bottom };
+		const a = links[active].getBoundingClientRect();
+		return { l: a.left - h.left - PAD_X, r: a.right - h.left + PAD_X, t: a.top - h.top - PAD_TOP };
+	}
+
+	onMount(() => {
+		mounted = true;
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const to = target();
+		const bottom = header.getBoundingClientRect().height - 0.5;
+		// 前のページで枠が無かった（ホーム）ときは、左端からではなく新しいタブの真下からせり上げる
+		if (last && last.t >= bottom - 1) shape.set({ ...to, t: bottom }, { duration: 0 });
+		shape.set(to, { duration: last && !reduce ? 400 : 0 });
+	});
+	// 同じヘッダーのまま選択中のタブが変わったときも動かす
+	$: if (mounted) active, shape.set(target());
+
+	/** ヘッダーの下端の線と、選択中のタブを囲む線を1本でつなぐ。下端からタブの側面へは内向きの角丸で立ち上げる */
+	/** @param {Shape | null} v @param {number} w @param {number} h */
+	function linePath(v, w, h) {
+		const b = h - 0.5;
+		if (!v) return `M0 ${b} H${w}`;
+		const { l, r, t } = v;
+		const k = Math.max(0, Math.min(RADIUS, (b - t) / 2, (r - l) / 4));
+		return (
+			`M0 ${b} H${l - k} A${k} ${k} 0 0 0 ${l} ${b - k} V${t + k} A${k} ${k} 0 0 1 ${l + k} ${t}` +
+			` H${r - k} A${k} ${k} 0 0 1 ${r} ${t + k} V${b - k} A${k} ${k} 0 0 0 ${r + k} ${b} H${w}`
+		);
+	}
+	$: d = linePath($shape, width, height);
+</script>
+
+<svelte:window on:resize={() => mounted && shape.set(target(), { duration: 0 })} />
+
+<div class="Header" data-visual-id="header" bind:this={header} bind:clientWidth={width} bind:clientHeight={height}>
+	<svg class="Line" width={width} height={height} aria-hidden="true"><path {d} /></svg>
 	<div class="Buttons">
 		<div class="HomeButton Button">
 			<a href="/">
@@ -28,20 +99,20 @@
 		</div>
 		<div class="BasicButtons">
 			<div class="BlogButton Button">
-				<a href="/blog">
+				<a href="/blog" bind:this={links['/blog']} class:active={active === '/blog'} aria-current={active === '/blog' ? 'page' : undefined}>
 					<svg class="Icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path class="Pen" d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
 					blog
 				</a>
 			</div>
 			<div class="WorksButton Button">
-				<a href="/works">
+				<a href="/works" bind:this={links['/works']} class:active={active === '/works'} aria-current={active === '/works' ? 'page' : undefined}>
 					<svg class="Icon" viewBox="0 0 24 24" aria-hidden="true"><path class="BracketR" d="m16 18 6-6-6-6" /><path class="BracketL" d="m8 6-6 6 6 6" /></svg>
 					works
 				</a>
 			</div>
 
 			<div class="PhotoButton Button">
-				<a href="/photo">
+				<a href="/photo" bind:this={links['/photo']} class:active={active === '/photo'} aria-current={active === '/photo' ? 'page' : undefined}>
 					<svg class="Icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z" /><circle class="Lens" cx="12" cy="13" r="3" /></svg>
 					photo
 				</a>
@@ -59,13 +130,32 @@
 		color: var(--color-paper);
 	}
 	.Header {
+		position: relative;
 		background-color: var(--color-ink);
 		z-index: 100;
+	}
+	/* 下端の線と選択中のタブの枠。形は script の linePath */
+	.Line {
+		position: absolute;
+		top: 0;
+		left: 0;
+		overflow: visible;
+		pointer-events: none;
+		fill: none;
+		stroke: var(--color-muted);
+		stroke-opacity: 0.45;
+		stroke-width: 1;
 	}
 	.Header .BasicButtons {
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		/* 最初のタブの左端を、幅60%で中央に置いた各ページの要素の左端（20%）にそろえる。
+		   86px = ロゴの幅と左右の余白（20 + 30 + 20）+ タブの左余白 15 + padding 1。狭い画面ではロゴのすぐ右に並べる */
+		margin-left: max(0px, calc(20% - 86px));
+		/* タブを下端の線へ寄せる（線までの距離 30.5px → 15.5px）。ヘッダーの高さとロゴの位置は変えない */
+		position: relative;
+		top: 15px;
 	}
 	.Button {
 		height: 30px;
@@ -79,6 +169,16 @@
 		align-items: center;
 		height: 100%;
 	}
+	/* 選択されていないタブは奥にあるように少し暗くする */
+	.BasicButtons a {
+		opacity: 0.5;
+		transition: opacity 0.3s;
+	}
+	.BasicButtons a.active,
+	.BasicButtons a:hover,
+	.BasicButtons a:focus-visible {
+		opacity: 1;
+	}
 	.BasicButtons a:hover,
 	.BasicButtons a:focus-visible {
 		color: var(--color-key);
@@ -89,6 +189,15 @@
 	}
 	.BasicButtons a {
 		gap: 6px;
+		/* タブの幅をそろえ、中身は左端に寄せる。168px + 枠の左右の余白 12px × 2 = 192px（元の works / photo の枠 96px の2倍） */
+		width: 168px;
+		justify-content: flex-start;
+	}
+	/* 狭い画面では3つ並ぶと収まらないので、中身の幅に戻す（168px のタブ3つが収まるのは約723px以上） */
+	@media (max-width: 800px) {
+		.BasicButtons a {
+			width: auto;
+		}
 	}
 	/* 線の色を currentColor にしてホバー時の文字色に追従させる */
 	.Icon {
