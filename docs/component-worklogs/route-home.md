@@ -96,3 +96,15 @@ npm run visual -- --grep 'page:home '
 
 - 依頼により `FADE_HEIGHT` を 160 から 180 にした。ドットの帯は下端から 180px で、`.fade-blur` のぼかしは今までどおり下端から 160px（`calc(var(--fade-height) - 20px)`）。App の `.Activity` の下の余白も 20px 広がる。
 - 確認: `npm run visual -- --grep 'page:home '` で `full-page`（帯の中の「365」「MON」）と `component:activity`（余白が 20px 増えた）に差が出た。どちらも意図した変更なので、基準画像を更新した。`full-page` の基準画像は目で確かめた。その後2回続けて5件とも通った。
+
+### 2026-12-18 — サイト全体のフォントを Courier New に統一する
+
+- 状態: 実装
+- 目的・受け入れ条件: ページの開き方や移動の順番でフォントが変わらないようにする。サイト全体を Courier New にする。
+- 変更内容・対象ファイル: 原因はホームの `:global(body)` だけが `font-family: 'Courier New'` を指定していたこと。SvelteKitはページを移動しても読み込んだCSSを外さないため、ホームを経由すると他のページもCourier Newになり、直接開くとブラウザ標準のフォントになっていた。`src/app.html` の `body` で一度だけ指定し、`src/routes/+page.svelte` からは削除した。
+- props・依存コンポーネントへの影響: なし。`font-family` を個別に指定しているコンポーネント（写真モーダルのserif、ProcontのFutura など）はそのまま。
+- 影響するページ・表示バリエーション: 全ページ。ホーム以外を直接開いたときのフォントがブラウザ標準から Courier New に変わる（ブログ記事本文を含む）。日本語はCourier Newに字形が無いのでOSのフォントで表示される。
+- 検証コマンド・結果: `npm run check` は既存エラー2件のみ。`vite dev` とPlaywrightで `/`、`/blog`、`/works`、`/photo`、`/blog/TestBlog1` を直接開いた場合と、ホームからblogへ移動した場合の `body` の `font-family` がすべて `"Courier New", Courier, monospace` になることを確認。
+- Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
+- 未確認事項・残課題: 本番ビルドと実機は未確認。
+- 関連コミット・PR: 未コミット

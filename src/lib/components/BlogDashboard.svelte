@@ -19,13 +19,15 @@
 <style>
 	.main {
 		margin: 0px auto;
-		padding: 20px;
+		/* 左右の余白はなくし、カードの左端をヘッダーのタブにそろえる */
+		padding: 20px 0;
 		width: 60%;
 		min-height: 100vh;
 	}
 	@media (max-width: 600px) {
 		.main {
 			width: auto;
+			padding: 20px;
 		}
 	}
 </style>

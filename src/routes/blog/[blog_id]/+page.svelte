@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Header from '$lib/components/Header.svelte';
-	import 'github-markdown-css';
+	// OSがライトモードだと黒文字になり地の黒に埋もれるので、常にダーク配色の版を使う
+	import 'github-markdown-css/github-markdown-dark.css';
 	import '$lib/blog.scss';
 	import { blogPost } from '$lib/PostData';
 	import { onMount } from 'svelte';

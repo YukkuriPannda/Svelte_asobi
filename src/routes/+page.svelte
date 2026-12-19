@@ -56,7 +56,6 @@
 	:global(body) {
 		padding: 0px;
 		margin: 0;
-		font-family: 'Courier New', Courier, monospace;
 		position: absolute;
 		top: 0;
 		left: 0;
