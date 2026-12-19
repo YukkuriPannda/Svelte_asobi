@@ -34,9 +34,12 @@
 	.gallery {
 		display: flex;
 		flex-direction: column;
+		/* 画像は元の幅（720px）より引き伸ばさず、60%の枠の中央に置く */
 		align-items: center;
 		gap: 2rem;
-		padding: 2rem;
+		width: 60%;
+		margin: 0 auto;
+		padding: 2rem 0;
 
 		img {
 			max-width: 100%;
@@ -47,6 +50,12 @@
 			&:hover {
 				filter: brightness(0.7);
 			}
+		}
+	}
+	@media (max-width: 600px) {
+		.gallery {
+			width: auto;
+			padding: 2rem;
 		}
 	}
 </style>

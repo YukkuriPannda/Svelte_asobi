@@ -16,7 +16,7 @@
   margin: 15px auto 0px auto;
   border-radius: 10px;
   padding: 50px;
-  width: 50%;
+  width: 60%;
   background-color: var(--color-surface);
   min-height: 100vh;
   > code {
@@ -96,7 +96,8 @@
   }
 }
 
-@media (max-width: 1080px) {
+// ブログ一覧（BlogDashboard）と同じ600pxで全幅に切り替える
+@media (max-width: 600px) {
   .markdown-body {
     width: 95%;
     padding: 20px 10px;
