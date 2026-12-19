@@ -331,7 +331,7 @@
 	on:pointermove={handlePointer}
 	on:pointerout={handlePointerOut}
 />
-<div class={detail_modal ? 'scrolllock' : ''}>
+<div class="page {detail_modal ? 'scrolllock' : ''}">
 	<div style={detail_modal ? 'filter: blur(3px)' : ''}><Header /></div>
 	<div
 		class="body"
@@ -410,17 +410,24 @@
 	:global(body.scrolllock) {
 		overflow: hidden;
 	}
+	// 地の色・文字色は他のページ（/blog・/works）と同じ
+	.page {
+		min-height: 100vh;
+		background: var(--color-ink);
+		color: var(--color-paper);
+	}
 	.body {
-		width: 60vw;
+		// 60vw だとスクロールバーの分だけ他のページとずれるので % で指定する
+		width: 60%;
 		margin: auto;
 		// Pinterest 風の石積み配置: 列幅を揃え、高さの違う写真を各列に上から詰める
 		column-width: 236px;
 		column-gap: 16px;
-		padding: 16px;
+		// 地の色が他と同じになり枠が見えなくなったので、左右の余白をなくして写真の左端をヘッダーのタブにそろえる
+		padding: 16px 0;
 		box-sizing: border-box;
 		filter: blur(0px);
 		transition: filter 0.3s ease-in-out;
-		background-color: white;
 	}
 	.photoPost {
 		display: block;
@@ -450,8 +457,8 @@
 			display: block;
 			min-height: 80px;
 			padding: 2rem 0.5rem;
-			background: #f1f1f1;
-			color: #555;
+			background: var(--color-surface);
+			color: var(--color-muted);
 			font-size: 0.8rem;
 		}
 	}
