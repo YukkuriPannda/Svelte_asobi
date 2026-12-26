@@ -3,7 +3,7 @@ draft: true
 title: 出口、または入口
 date: 2025-07-27
 img_path: https://img.rhoknov.net/blog_imgs/0020_19A.jpg
-equipments: []
+equipments: [Zuiko 50mm f1.8,Olympus OM-1]
 tags: [StreetPhotograhy]
 ---
 

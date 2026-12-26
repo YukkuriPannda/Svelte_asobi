@@ -133,3 +133,17 @@ npm run visual -- --grep 'component:(modal|image)$'
 - Visual Diffの確認・baseline更新の有無: Playwright の差分確認は未実施。baseline 更新なし。
 - 未確認事項・残課題: 実機・Safari での見え方。`.modal` の 0.3 秒フェードとの重なりの見え方。ホイール操作後に入場演出の余韻が残らないかは目視していない。
 - 関連コミット・PR: 未コミット。
+
+### 2026-12-26 — 撮影機材に Olympus OM-1 を追加（#21）
+
+- 写真9件の本文と機材欄を確認。「出口、または入口」は本文に撮影機材として明記された Olympus OM-1 を `equipments` に登録し、既存の命名規則で `static/cameras/OlympusOM-1.png` を追加した。型番を確認できなかった機材は登録していない。
+- 影響箇所: `/photo/ugoki_houkou01%20copy` の機材欄。Desktop のホイール最終段階と Mobile の下部に表示される。モーダルの props・実装に変更なし。
+- 検証: `npm run build:parse-data` 成功。Playwright Chromium の Desktop（1440×900）と Mobile（Pixel 7 エミュレーション）で、写真詳細9件それぞれの機材欄を確認。既存4機種を含む延べ13画像が各環境で読み込まれ、画面内に表示された。
+- Visual比較: `npm run visual -- --grep 'page:photo-7-ugoki_houkou01-copy '` は Windows バージョンとフォントハッシュの環境不一致で停止。baseline の更新なし。実機は未確認。
+- 追確認: 写真9件の掲載JPEGを `exifr` で確認。「その手」のボディを Canon EOS 70D に訂正し、「光、影01」の EF 50mm f/1.8 II を既存の `EF-50mm` 表記と画像で追加した。「出口、または入口」「最小、アクセント」の EXIF はスキャン機器（NORITSU KOKI / EZ Controller）を示すため、撮影機材の根拠には用いていない。データを再生成し、訂正した2件の機材画像を Chromium の Desktop と Pixel 7 エミュレーションで表示確認した。
+- ラインアート差し替え: Lex Tollenaar の写真 [Olympus OM-1 compared to OM-2](https://commons.wikimedia.org/wiki/File:Olympus_OM-1_compared_to_OM-2.jpg) を取得し、左側の OM-1 の輪郭、レンズ鏡筒、プリズム、各操作部をトレースした。背景を除去して回転し、既存画像と同じ 512 × 512 の透過 PNG にした。派生画像のライセンスは [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。出典・改変内容・ライセンスは PNG のメタデータにも記録した。
+- ボディ単体に再調整: 実機写真を参照して、レンズを装着していない状態を真上から見た図に描き直した。Canon EOS 70D と EOS 5D の既存画像に合わせ、シャッターボタンを上、ボディ前面を左に配置し、細い黒線と透過背景を使用した。
+- Gemini 版に差し替え: `agy` 経由の Gemini Neon High（`gemini-4-neon-high`、effort `high`）に上面図の仕様を渡し、ツール呼び出しなしで返された SVG を 512 × 512 の透過 PNG に変換した。採用版は写真の直接トレースではなく、指定した構図に基づく作図。Chromium の Desktop と Pixel 7 エミュレーションで表示と配信画像の一致を確認した。
+- 3Dレンダリング版に差し替え: Karl S. の [OLYMPUS OM-1](https://3dwarehouse.sketchup.com/model/e4540872-1960-4617-9933-4ae002858225/OLYMPUS-OM-1) を SketchUp 3D Warehouse から取得。Blender 4.4 で交換レンズのメッシュを除き、真上から正投影で Freestyle レンダリングした。黒線のみを抽出し、既存画像と同じ 512 × 512 の透過 PNG に配置。元の 3D ファイルはリポジトリに含めず、PNG に出典を記録した。ローカル配信の HTTP 200 を確認した。
+- レンズ2本を追加。「出口、または入口」の Zuiko 50mm f1.8 はユーザーの記憶に基づく登録で、OM-1 モデルに付属するレンズの鏡筒を使用。「その手」の Auto-Takumar 55mm f1.8 Zebra はユーザーの申告に基づき登録し、[実機写真](https://www.pentax-slr.com/71760570.html)を参照して鏡筒、ゼブラリング、絞りレバーをモデリングした。両方を Blender 4.4 で側面から正投影し、既存 `EF-50mm.png` と同じ 128 × 512 の透過 PNG にした。`npm run build:parse-data` 成功。Chromium の Desktop と Pixel 7 エミュレーションで、対象2件のレンズとボディの画像を表示確認した。
+- レンズ2本の線を清書。側面レンダーを下敷きに、輪郭とリングの境界をベクターパスで引き直した。メッシュ由来の細かいギザつきを除き、線幅を揃え、4倍サイズから縮小した 128 × 512 の透過 PNG に差し替えた。

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, setContext } from 'svelte';
+	import { writable } from 'svelte/store';
 	import App from '$lib/components/App.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import CoverHalftone from '$lib/components/CoverHalftone.svelte';
@@ -13,6 +14,10 @@
 	let cover: string | undefined;
 	let coverLoaded = false;
 	let coverImg: HTMLImageElement;
+	let home: HTMLDivElement;
+	const introSkipped = writable(false);
+	setContext('home-intro-skipped', introSkipped);
+	const logoTarget = '.RhoknovLogo .logo';
 
 	// 画面の下端に来た要素をドットに崩して消すマスク。45° の格子のドットが、上で隙間なく、下へ行くほど小さくなる帯
 	const FADE_CELL = 8;
@@ -29,18 +34,38 @@
 		`<svg xmlns='http://www.w3.org/2000/svg' width='${FADE_CELL}' height='${FADE_HEIGHT}'>${circles.join('')}</svg>`
 	)}")`;
 
-	// プリレンダーのため、選択はクライアント側で行う（サーバー側だとビルド時の1枚に固定される）。
 	onMount(() => {
+		// プリレンダーのため、選択はクライアント側で行う（サーバー側だとビルド時の1枚に固定される）。
 		cover = covers[Math.floor(Math.random() * covers.length)];
+
+		const skipIntro = (event: MouseEvent) => {
+			if ($introSkipped || event.button !== 0 || event.detail === 0) return;
+
+			const logo = home.querySelector(`${logoTarget} svg`);
+			const playing = [
+				...(logo?.getAnimations({ subtree: true }) ?? []),
+				...(coverImg?.getAnimations() ?? [])
+			].filter((animation) => animation.pending || animation.playState === 'running');
+			if (playing.length === 0) return;
+
+			// スキップに使った一打だけをリンクやボタンに渡さない。
+			event.preventDefault();
+			event.stopPropagation();
+			for (const animation of playing) animation.finish();
+			introSkipped.set(true);
+		};
+
+		home.addEventListener('click', skipIntro, true);
+		return () => home.removeEventListener('click', skipIntro, true);
 	});
 </script>
 
-<div class="home" style:--fade-dots={fadeDots} style:--fade-height="{FADE_HEIGHT}px" style:--fade-cell="{FADE_CELL}px">
+<div class="home" bind:this={home} style:--fade-dots={fadeDots} style:--fade-height="{FADE_HEIGHT}px" style:--fade-cell="{FADE_CELL}px">
 	{#if cover}
-		<img class="cover" class:loaded={coverLoaded} src={cover} alt="" bind:this={coverImg} on:load={() => (coverLoaded = true)} />
+		<img class="cover" class:loaded={coverLoaded} class:skip-fade={$introSkipped} src={cover} alt="" bind:this={coverImg} on:load={() => (coverLoaded = true)} />
 		{#if coverLoaded}
 			<!-- ロゴとテキストの周りだけ、カバー写真をぼんやりドットにする -->
-			<CoverHalftone img={coverImg} targets=".RhoknovLogo .logo, .info" boxes=".Activity .panel" />
+			<CoverHalftone img={coverImg} targets={`${logoTarget}, .info`} boxes=".Activity .panel" />
 		{/if}
 	{/if}
 	<Header />
@@ -118,5 +143,9 @@
 	}
 	.cover.loaded {
 		opacity: 1;
+	}
+	/* スキップより後にカバー画像が読み込まれてもフェードを再生しない。 */
+	.cover.skip-fade {
+		transition: none;
 	}
 </style>

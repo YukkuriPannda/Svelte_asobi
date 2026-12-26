@@ -2,7 +2,8 @@
 	import { Canvas } from '@threlte/core';
 	import { clickToCopy } from './clickToCopy';
 	import ActivityHeatmap from './ActivityHeatmap.svelte';
-	import { onMount } from 'svelte';
+	import { getContext, onMount } from 'svelte';
+	import type { Readable } from 'svelte/store';
 	// インラインで埋め込み、ビジュアルテストの animations: 'disabled' で完成形に止まるようにする
 	import logo from '../../../static/RhoknovLogoAnimated.svg?raw';
 	const copy_email = () => {
@@ -12,6 +13,8 @@
 
 	// 最初はロゴだけを大きく出し、下方向のスクロール操作でロゴを縮めて情報を出す（画面はスクロールさせない）
 	let revealed = false;
+	let skipRevealTransition = false;
+	const introSkipped = getContext<Readable<boolean> | undefined>('home-intro-skipped');
 	let logoArea: HTMLDivElement;
 	let top = 0;
 	onMount(() => {
@@ -56,11 +59,20 @@
 			removeEventListener('touchmove', onTouchMove);
 			removeEventListener('keydown', onKey);
 		}
-		return off;
+		const unsubscribe = introSkipped?.subscribe((skipped) => {
+			if (!skipped) return;
+			skipRevealTransition = true;
+			revealed = true;
+			off();
+		});
+		return () => {
+			unsubscribe?.();
+			off();
+		};
 	});
 </script>
 
-<div class="Body" class:revealed style:--top="{top}px">
+<div class="Body" class:revealed class:skip-reveal-transition={skipRevealTransition} style:--top="{top}px">
 	<div class="RhoknovLogo" bind:this={logoArea}>
 		<div class="logo">{@html logo}</div>
 		<div class="icons info">
@@ -154,6 +166,10 @@
 	.Body:not(.revealed) .info {
 		opacity: 0;
 		visibility: hidden;
+	}
+	.Body.skip-reveal-transition .logo,
+	.Body.skip-reveal-transition .info {
+		transition: none;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.RhoknovLogo .logo,
