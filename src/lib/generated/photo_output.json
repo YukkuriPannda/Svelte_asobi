@@ -35,6 +35,7 @@
     "date": "2025-03-03T00:00:00.000Z",
     "img_path": "https://img.rhoknov.net/blog_imgs/IMG_4567.jpg",
     "equipments": [
+      "EF-50mm",
       "Canon EOS70D"
     ],
     "tags": [
@@ -92,7 +93,8 @@
     "date": "2025-03-03T00:00:00.000Z",
     "img_path": "https://img.rhoknov.net/blog_imgs/IMG_2340-%E5%BC%B7%E5%8C%96-NR.jpg",
     "equipments": [
-      "Canon EOS5D"
+      "Auto-Takumar 55mm f1.8 Zebra",
+      "Canon EOS70D"
     ],
     "tags": [
       "StreetPhotograhy"
@@ -105,7 +107,10 @@
     "title": "出口、または入口",
     "date": "2025-07-27T00:00:00.000Z",
     "img_path": "https://img.rhoknov.net/blog_imgs/0020_19A.jpg",
-    "equipments": [],
+    "equipments": [
+      "Zuiko 50mm f1.8",
+      "Olympus OM-1"
+    ],
     "tags": [
       "StreetPhotograhy"
     ],
