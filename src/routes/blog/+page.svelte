@@ -8,7 +8,8 @@
 
 <div>
 	<Header />
-	<BlogDashboard articles={blogPost} />
+	<!-- 日付はISO形式の文字列なので文字列比較で新しい順に並ぶ。日付なしは末尾 -->
+	<BlogDashboard articles={[...blogPost].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))} />
 </div>
 
 <style lang="scss">
@@ -18,8 +19,8 @@
 
 	div {
 		width: 100vw;
-		background: #1b1b1b;
-		color: white;
+		background: var(--color-ink);
+		color: var(--color-paper);
 		min-height: 100vh;
 	}
 </style>

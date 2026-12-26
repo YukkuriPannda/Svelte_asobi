@@ -15,7 +15,7 @@ const pages = [
 			header,
 			c('profile', '.RhoknovLogo', 'src/lib/components/App.svelte'),
 			c('awards', '.Awards', 'src/lib/components/App.svelte'),
-			c('timeline', '.timeline', 'src/lib/components/App.svelte')
+			c('activity', '.Activity', 'src/lib/components/ActivityHeatmap.svelte')
 		]
 	},
 	{

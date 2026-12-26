@@ -298,3 +298,38 @@ npm run visual -- --grep 'component:(gallery|tile-0|tile-1|tile-2|tile-3|tile-4|
 - 背景に同じ写真をblur 40px・brightness 0.1で敷いた（`scripts/photo-og.html` の `#background`、`scripts/photo-og.mjs` で `#background` にもsrcを設定）。
 - `check:photo-og` を追加し `build` / `build:svelte` に組み込んだ。`scripts/photo-og.mjs` に `check` モードを追加（ブラウザを起動せず、`static/photo-og/` の欠落を検出）し、未使用の `writeFile` importを削除した。`scripts/photo-og.html` の `.card` から `padding: 0;` `gap: 0;` を削除し、コメントを `.card` の直上へ移した。
 - 写真を角丸24pxに（`scripts/photo-og.html` の `--photo-radius` と `#photo` の `border-radius`）。
+
+### 2026-12-08 — モバイル判定に画面幅を追加（Issue #4-3-3）
+
+- 状態: 実装
+- 目的・受け入れ条件: PCのブラウザを狭くしたときもモバイル用モーダルを使う。
+- 変更内容・対象ファイル: `src/routes/photo/+page.svelte`: `device_mobile` を UA 判定 または `matchMedia('(max-width: 600px)')` に変更。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `/photo`・`/photo/<id>`（600px以下のPCブラウザ）
+- 検証コマンド・結果: `npm run check` は既存の2件（`clickToCopy.ts` の暗黙any）のみで今回の追加エラーなし。dev サーバーに Playwright（Chromium・390×844）で `/`・`/blog`・`/works`・`/photo`・`/photo/gakusou`（Android UA / 通常UA）を開き、全ページで `scrollWidth` 390、画面外へはみ出す要素なしを確認。スクリーンショットを目視。
+- Visual Diffの確認・baseline更新の有無: `npm run visual` は `.visual/environment.json` の環境不一致（OS 10.0.26300・フォントハッシュ変更）で比較前に停止し未実施。baseline更新なし。
+- 未確認事項・残課題: 判定は読み込み時の1回だけで、開いた後のリサイズには追従しない。Visual 未実施。
+- 関連コミット・PR: Issue #4
+
+### 2026-12-18 — サイト全体で要素の横幅を60%に統一し、ヘッダーのタブの左端とそろえる
+
+- 状態: 実装
+- 目的・受け入れ条件: 依頼「サイト全体で要素の横幅を60%に統一」「ロクノクロゴ以外のタブアイコンを左から20%にして要素の左端と併せて」。601px以上で、各ページの主な要素を幅60%で中央に置き、左端（20%）をヘッダーのblogタブのアイコンの左端にそろえる。600px以下は従来の表示のまま。
+- 変更内容・対象ファイル: `src/routes/photo/+page.svelte` の `.body` を `60vw`→`60%`（vw はスクロールバーの分だけ他のページとずれるため）。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `/photo`
+- 検証コマンド・結果: `npm run check` は既存エラー2件のみ。`vite dev` とPlaywrightで 1280 / 1920 / 900 / 700 / 390px幅を測定。601px以上では `/`（ヒートマップのパネル）、`/blog`（カード）、`/blog/[blog_id]`（本文パネル）、`/works`（画像）、`/photo`（写真の白地）の左端と blogタブのアイコンの左端が一致（1280px幅で256px、1920px幅で384px）。390px幅は従来どおりで横はみ出しなし。
+- Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
+- 未確認事項・残課題: 実機未確認。
+- 関連コミット・PR: 未コミット
+
+### 2026-12-18 — 写真ページの地の色を他のページに合わせる
+
+- 状態: 実装
+- 目的・受け入れ条件: 依頼「photoの背景色を他と併せて」。/blog・/works と同じく、ページ全体を `--color-ink`、文字を `--color-paper` にする。
+- 変更内容・対象ファイル: `src/routes/photo/+page.svelte`。外側の div に `page` クラスを付け、`min-height: 100vh; background: var(--color-ink); color: var(--color-paper)`。写真の枠（`.body`）の白い地を削除。読み込み失敗時の表示（`.thumbnail-error`）を #f1f1f1 / #555 → `--color-surface` / `--color-muted`。枠が見えなくなったので、PC幅の左右の余白 16px → 0 にして写真の左端をヘッダーのタブ（20%）にそろえた。600px以下の余白8pxはそのまま。
+- 影響するページ・表示バリエーション: `/photo`、写真の詳細モーダル（背後の地が白から黒に）。
+- 検証コマンド・結果: `npm run check` は既存エラー2件のみ。Playwrightで1280px・390px幅の地が rgb(27,27,27)、1280px幅で写真の左端256px・右端1024px（60%）がタブの左端256pxと一致、390px幅で横はみ出しなし、写真クリックでモーダルが開くことを撮影して確認。
+- Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
+- 未確認事項・残課題: カーソルのドットエフェクト（HalftonePhoto）は透明の地（`clearColor(0,0,0,0)`）で描くことをコードで確認したが、黒地での見え方は撮影していない。実機未確認。
+- 関連コミット・PR: 未コミット

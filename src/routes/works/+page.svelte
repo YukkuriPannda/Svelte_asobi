@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Header from '$lib/components/Header.svelte';
 
-	const images = ['/Works/01Procon.png', '/Works/02LimiT.png'];
+	const images = ['/Works/01Procon.png', '/Works/02LimiT.png', '/Works/03DOPAGAKI-Z.png'];
 	function getSlug(src: string) {
 		const filename = src.split('/').pop() ?? '';
 		return filename.replace(/\.[^.]+$/, '').replace(/^\d+/, '');
@@ -27,16 +27,19 @@
 	.page {
 		width: 100vw;
 		min-height: 100vh;
-		background: #1b1b1b;
-		color: white;
+		background: var(--color-ink);
+		color: var(--color-paper);
 	}
 
 	.gallery {
 		display: flex;
 		flex-direction: column;
+		/* 画像は元の幅（720px）より引き伸ばさず、60%の枠の中央に置く */
 		align-items: center;
 		gap: 2rem;
-		padding: 2rem;
+		width: 60%;
+		margin: 0 auto;
+		padding: 2rem 0;
 
 		img {
 			max-width: 100%;
@@ -47,6 +50,12 @@
 			&:hover {
 				filter: brightness(0.7);
 			}
+		}
+	}
+	@media (max-width: 600px) {
+		.gallery {
+			width: auto;
+			padding: 2rem;
 		}
 	}
 </style>

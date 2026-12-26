@@ -133,3 +133,15 @@ Desktopのbaselineは未登録。未実施の検証を成功として記録し�
 - Visual Diffの確認・baseline更新の有無: 比較は未実施。baseline 更新なし。
 - 未確認事項・残課題: 実機（iOS Safari の `100vh` と sticky の組み合わせ）での見え方。写真を縦にスクロールした直後に開いた場合は、入場後の表示が既存の描画とずれないかは未確認。
 - 関連コミット・PR: 未コミット。
+
+### 2026-12-08 — デバッグ表示の削除と機材のはみ出し修正（Issue #4-3）
+
+- 状態: 実装
+- 目的・受け入れ条件: 写真詳細に「mobile」の文字が出ない。機材画像が画面外にはみ出さない。
+- 変更内容・対象ファイル: `src/lib/components/PhotoDetailModal-mobile.svelte`: `<p>mobile</p>` と機材の `console.log` を削除。`.equipments` に `flex-wrap: wrap`、`.equipment` に `min-width: 0`、機材画像に `max-width: 100%`・`object-fit: contain`。
+- props・依存コンポーネントへの影響: propsの変更なし。
+- 影響するページ・表示バリエーション: `/photo/<id>`（モバイル用モーダル）
+- 検証コマンド・結果: `npm run check` は既存の2件（`clickToCopy.ts` の暗黙any）のみで今回の追加エラーなし。dev サーバーに Playwright（Chromium・390×844）で `/`・`/blog`・`/works`・`/photo`・`/photo/gakusou`（Android UA / 通常UA）を開き、全ページで `scrollWidth` 390、画面外へはみ出す要素なしを確認。スクリーンショットを目視。
+- Visual Diffの確認・baseline更新の有無: `npm run visual` は `.visual/environment.json` の環境不一致（OS 10.0.26300・フォントハッシュ変更）で比較前に停止し未実施。baseline更新なし。
+- 未確認事項・残課題: 機材が複数あると縦に並ぶ（390px で `gakusou` は 20–276px に収まることを確認）。実機・Safari未確認。
+- 関連コミット・PR: Issue #4

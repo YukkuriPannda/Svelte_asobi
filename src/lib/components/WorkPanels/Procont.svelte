@@ -7,14 +7,14 @@
   .procon-panel {
     width: 100%;
     height: 200px;
-    background: #1b1b1b;
-    color: white;
+    background: var(--color-ink);
+    color: var(--color-paper);
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-evenly;
     padding: 20px;
-    border: white solid 2px;
+    border: var(--color-paper) solid 2px;
     border-radius: 10px;
     h1 {
       font-size: 40pt;

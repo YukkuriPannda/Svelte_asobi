@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1143 1172" overflow="visible" role="img"
+	><title>Rhoknov</title
+	><defs
+		><style>
+			.cls-1 {
+				fill: #fff;
+			}
+			/* パーツは六角形の軸（0°／60°／120°）に沿って階段状に動く。止めた状態＝完成形 */
+			.part {
+				animation: 0.625s cubic-bezier(0.7, 0, 0.2, 1) both;
+			}
+			.ro {
+				animation-name: stairs-ro;
+			}
+			.ku1 {
+				animation-name: stairs-ku;
+				animation-delay: 0.25s;
+			}
+			.no {
+				animation-name: stairs-no;
+				animation-delay: 0.5s;
+			}
+			.ku2 {
+				animation-name: stairs-ku;
+				animation-delay: 0.75s;
+			}
+			/* 水平160・斜め240（60°/120°）を交互に。各段で一瞬止まる。枠の外から入るので最初の1段で現れる */
+			@keyframes stairs-ro {
+				0%, 6% {
+					opacity: 0;
+					transform: translate(-720px, -416px);
+				}
+				20%, 26% {
+					opacity: 1;
+					transform: translate(-560px, -416px);
+				}
+				40%, 46% {
+					transform: translate(-440px, -208px);
+				}
+				60%, 66% {
+					transform: translate(-280px, -208px);
+				}
+				80%, 86% {
+					transform: translate(-160px, 0px);
+				}
+				100% {
+					transform: translate(0px, 0px);
+				}
+			}
+			@keyframes stairs-ku {
+				0%, 6% {
+					opacity: 0;
+					transform: translate(720px, 416px);
+				}
+				20%, 26% {
+					opacity: 1;
+					transform: translate(560px, 416px);
+				}
+				40%, 46% {
+					transform: translate(440px, 208px);
+				}
+				60%, 66% {
+					transform: translate(280px, 208px);
+				}
+				80%, 86% {
+					transform: translate(160px, 0px);
+				}
+				100% {
+					transform: translate(0px, 0px);
+				}
+			}
+			@keyframes stairs-no {
+				0%, 6% {
+					opacity: 0;
+					transform: translate(-680px, 624px);
+				}
+				20%, 26% {
+					opacity: 1;
+					transform: translate(-560px, 416px);
+				}
+				40%, 46% {
+					transform: translate(-400px, 416px);
+				}
+				60%, 66% {
+					transform: translate(-280px, 208px);
+				}
+				80%, 86% {
+					transform: translate(-120px, 208px);
+				}
+				100% {
+					transform: translate(0px, 0px);
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.part {
+					animation: none;
+				}
+			}
+		</style
+		><path
+			id="ro"
+			d="M642.136,378.352L482.584,102H163.48l-81.503,141.166h0L3.927,378.352l159.553,276.352h319.104l81.503-141.166h0l78.05-135.186ZM52.713,378.352l65.725-113.84c23.033-37.771,62.58-95.052,78.675-104.56,16.521-9.76,83.605-15.053,126.07-15.703h135.007l135.16,234.103-65.726,113.841c-23.033,37.772-62.58,95.053-78.674,104.558-16.521,9.763-83.605,15.054-126.072,15.705h-135.006L52.713,378.352Z"
+		/><path
+			id="no"
+			d="M638.326,886.211l-153.454-265.79-36.591,21.125,141.259,244.665-65.714,113.82c-23.033,37.772-62.593,95.071-78.687,104.578-16.521,9.76-83.605,15.054-126.073,15.705h-147.203v42.249h306.907l81.504-141.166h0s78.051-135.186,78.051-135.186Z"
+		/><!-- クはロ（ノ）の周り 30.2 だけ消える。消す範囲はロ（ノ）と一緒に動く。1行目は元データのすき間が約4ずれているので合わせる --><mask
+			id="cut-ro"
+			maskUnits="userSpaceOnUse"
+			x="-1000"
+			y="-1000"
+			width="3143"
+			height="3172"
+			><rect x="-1000" y="-1000" width="3143" height="3172" fill="#fff" /><g transform="translate(-3.55 2.05)"
+				><use class="part ro" href="#ro" fill="#000" stroke="#000" stroke-width="60.4"
+			/></g></mask
+		><mask id="cut-no" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="3143" height="3172"
+			><rect x="-1000" y="-1000" width="3143" height="3172" fill="#fff" /><use
+				class="part no"
+				href="#no"
+				fill="#000"
+				stroke="#000"
+				stroke-width="60.4" /></mask
+		></defs
+	><use class="cls-1 part ro" href="#ro" /><g mask="url(#cut-ro)"
+		><g class="cls-1 part ku1"
+			><path
+				d="M1076.038,382.652l-159.554-276.352h-319.102l-41.036,71.075,26.114,45.23c19.73-28.414,39.108-52.771,48.557-58.353,16.521-9.76,83.603-15.053,126.07-15.703h135.008l135.158,234.103-65.714,113.821c-23.03,37.772-62.589,95.071-78.686,104.578-16.521,9.76-83.605,15.054-126.073,15.705h-147.203v42.249h306.907l81.504-141.166h0s78.051-135.186,78.051-135.186Z"
+			/><polygon
+				points="556.346 177.375 580.74 219.62 521.499 322.229 497.106 279.98"
+			/><polygon
+				points="480.516 393.214 521.499 322.229 497.106 279.98 443.925 372.09 480.516 393.214"
+			/></g
+		></g
+	><use class="cls-1 part no" href="#no" /><g mask="url(#cut-no)"
+		><g class="cls-1 part ku2"
+			><path
+				d="M1073.846,885.342l-159.554-276.352h-319.102l-41.036,71.075,26.114,45.23c19.73-28.414,39.108-52.771,48.557-58.353,16.521-9.76,83.603-15.053,126.07-15.703h135.008l135.158,234.103-65.714,113.821c-23.03,37.772-62.589,95.071-78.686,104.578-16.521,9.76-83.605,15.054-126.073,15.705h-147.203v42.249h306.907l81.504-141.166h0s78.051-135.186,78.051-135.186Z"
+			/><polygon
+				points="554.154 680.065 578.548 722.31 519.307 824.919 494.914 782.669"
+			/><polygon
+				points="478.324 895.904 519.307 824.919 494.914 782.669 441.733 874.78 478.324 895.904"
+			/></g
+		></g
+	></svg
+>
