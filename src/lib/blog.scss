@@ -1,8 +1,9 @@
-/* Futuraが入っていない環境の目次番号用。形の近いJostの数字とピリオドだけを同梱（OFL） */
+/* 目次の番号用。font-weightの数値ではDemiでなくHeavyが選ばれるので、書体名で直接指定する。
+   入っていない環境では、形の近いJostの数字とピリオドだけを同梱して使う（OFL） */
 @font-face {
-  font-family: 'Jost Digits';
-  src: url('/fonts/jost-digits.woff2') format('woff2');
-  font-weight: 800;
+  font-family: 'Futura Demi Digits';
+  src: local('FuturaPT-Demi'), local('Futura PT Demi'), url('/fonts/jost-digits.woff2') format('woff2');
+  font-weight: 600;
   font-display: swap;
 }
 :global(.body) {
@@ -136,8 +137,8 @@
       path { fill: none; stroke: var(--color-paper); stroke-width: 1.5; }
       circle { fill: var(--color-paper); }
     }
-    ul { counter-reset: toc; padding: 20px 0; }
-    li { margin: 0 0 10px; counter-increment: toc; }
+    ul { counter-reset: toc; padding: 0; }
+    li { margin: 0 0 20px; counter-increment: toc; }
     a {
       display: flex;
       align-items: baseline;
@@ -152,8 +153,8 @@
     a::before {
       content: counter(toc, decimal-leading-zero) '.';
       flex: 0 0 28px; // 数字ごとに字幅が違うので、見出しの左端をそろえる
-      font-family: Futura, 'Futura PT', 'Jost Digits', sans-serif;
-      font-weight: 800; // Extra Bold
+      font-family: 'Futura Demi Digits', sans-serif;
+      font-weight: 600;
     }
     a[aria-current] { color: var(--color-paper); transform: translateX(10px); }
     a:hover, a:focus-visible { color: var(--color-key); }
