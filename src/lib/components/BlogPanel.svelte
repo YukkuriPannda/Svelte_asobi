@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { blogThumbnailUrl } from '$lib/photo-thumbnails';
+	import DotBlurBackground from './DotBlurBackground.svelte';
 	export var title: string;
 	export var id: string;
 	export var tags: string[];
@@ -8,6 +10,9 @@
 </script>
 
 <div class="main" data-visual-id={`blog-card-${id}`}>
+	{#if thumnail_path}
+		<DotBlurBackground src={blogThumbnailUrl(id)} />
+	{/if}
 	<img src={thumnail_path} />
 	<div>
 		<h1><a href="/blog/{id}">{title}</a></h1>
@@ -20,6 +25,10 @@
 <style>
 	.main {
 		background-color: var(--color-surface);
+		/* 背景のドット（DotBlurBackground）をカードの形で切り、文字の下に敷く */
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
 		padding: 20px;
 		border-radius: 10px;
 		display: flex;
@@ -46,7 +55,6 @@
 		text-overflow: ellipsis;
 	}
 	.main > div > h2 {
-		color: var(--color-muted);
 		/* 日付はパネルの下端にそろえる */
 		margin-top: auto;
 	}

@@ -1,0 +1,88 @@
+{
+  "width": 480,
+  "quality": 75,
+  "format": "webp",
+  "photos": [
+    {
+      "id": "Claude_Vibe",
+      "sourceUrl": "https://img.rhoknov.net/blog_imgs/OIP-570656389.jpg",
+      "filename": "Claude_Vibe.webp",
+      "width": 474,
+      "height": 345,
+      "sourceBytes": 38718,
+      "thumbnailBytes": 24864
+    },
+    {
+      "id": "DOPAGAKI-Z",
+      "sourceUrl": "/Works/03DOPAGAKI-Z.png",
+      "filename": "DOPAGAKI-Z.webp",
+      "width": 480,
+      "height": 171,
+      "sourceBytes": 42306,
+      "thumbnailBytes": 5892
+    },
+    {
+      "id": "JBLT450bt01",
+      "sourceUrl": "https://img.rhoknov.net/thumnail.png",
+      "filename": "JBLT450bt01.webp",
+      "width": 480,
+      "height": 480,
+      "sourceBytes": 602048,
+      "thumbnailBytes": 44768
+    },
+    {
+      "id": "LimiT",
+      "sourceUrl": "/Works/02LimiT.png",
+      "filename": "LimiT.webp",
+      "width": 480,
+      "height": 171,
+      "sourceBytes": 23517,
+      "thumbnailBytes": 6548
+    },
+    {
+      "id": "LogicoolSignatureM750",
+      "sourceUrl": "https://img.rhoknov.net/blog_imgs/m750/IMG_1557.jpg",
+      "filename": "LogicoolSignatureM750.webp",
+      "width": 480,
+      "height": 320,
+      "sourceBytes": 1326222,
+      "thumbnailBytes": 12130
+    },
+    {
+      "id": "Lomo-FishEyeBaby",
+      "sourceUrl": "https://img.rhoknov.net/blog_imgs/fisheye-baby/IMG_0012.jpg",
+      "filename": "Lomo-FishEyeBaby.webp",
+      "width": 480,
+      "height": 320,
+      "sourceBytes": 1467439,
+      "thumbnailBytes": 13736
+    },
+    {
+      "id": "PignosePGB100",
+      "sourceUrl": "https://img.rhoknov.net/pignose/IMG_9754.jpg",
+      "filename": "PignosePGB100.webp",
+      "width": 480,
+      "height": 480,
+      "sourceBytes": 9568150,
+      "thumbnailBytes": 16298
+    },
+    {
+      "id": "drive_my_car",
+      "sourceUrl": "https://img.rhoknov.net/blog_imgs/drive_my_car/IMG_20260212_161544515.jpg",
+      "filename": "drive_my_car.webp",
+      "width": 361,
+      "height": 480,
+      "sourceBytes": 2991529,
+      "thumbnailBytes": 12316
+    },
+    {
+      "id": "onnnanoinai-otokotati",
+      "sourceUrl": "https://img.rhoknov.net/blog_imgs/IMG_20260206_001115824%20(1).jpg",
+      "filename": "onnnanoinai-otokotati.webp",
+      "width": 480,
+      "height": 480,
+      "sourceBytes": 1153796,
+      "thumbnailBytes": 23704
+    }
+  ]
+}

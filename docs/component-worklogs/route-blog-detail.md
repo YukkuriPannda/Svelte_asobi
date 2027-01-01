@@ -138,3 +138,41 @@ npm run visual -- --grep 'component:(article|toc)$'
 - Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
 - 未確認事項・残課題: 実機未確認。
 - 関連コミット・PR: 未コミット
+
+### 2027-01-01 — PignosePGB100の記事の後半が表示されない不具合を修正
+
+- 状態: 検証済み
+- 目的・受け入れ条件: 1つ目の `<audio>` に閉じタグがなく、以降の本文がすべて `audio` の中に入って表示されなかった。記事の最後まで表示する。
+- 変更内容・対象ファイル: `content/posts/PignosePGB100.md` に `</audio>` を追加し、`npm run build:parse-data` で `src/lib/generated/blog_output.json` を再生成。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `/blog/PignosePGB100` のみ。
+- 検証コマンド・結果: 生成データの差分がこの記事だけであることを確認。Playwrightで見出し13個がすべて表示され、`audio` 4個が入れ子になっていないことを確認。
+- Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
+- 未確認事項・残課題: 音声の再生は未確認。
+
+### 2027-01-01 — PC版の記事本文の横幅を640pxに固定する（Issue #28）
+
+- 状態: 検証済み
+- 目的・受け入れ条件: 依頼「PC版のmarkdown-bodyの横幅を640」「本文640にして」。画面幅によらず文章の幅を640pxにする（左右の余白50pxを含むパネルの外幅は740px）。
+- 変更内容・対象ファイル: `src/lib/blog.scss` の `.markdown-body` を `width: 60%` → `width: 740px; max-width: 95%`。600px以下の `width: 95%` は `max-width` と重複するため削除。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `/blog/[blog_id]` の全記事。601px以上で変わり、約779px未満では95%幅になる。600px以下の表示は従来どおり。
+- 検証コマンド・結果: `vite dev` とPlaywright（Chromium）で測定。`/blog/Claude_Vibe` は 1920 / 1440 / 900 / 779px幅で文章640px・パネル740px、700px幅でパネル665px、390px幅でパネル370.5px。全9記事を1440px・390px幅で開き、横はみ出しなし。`svelte-check` はエラー2件（`blog.scss` 以外）。
+- Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
+- 未確認事項・残課題: 2026-12-18にそろえた本文パネルとヘッダーのblogタブの左端（20%）は、画面幅約1233px以外では一致しなくなる（1440px幅で本文パネル350px、タブ288px）。実機未確認。
+- 関連コミット・PR: Issue #28
+
+### 2027-01-01 — PC版の目次を本文の右に固定し、現在地を示す（Issue #28）
+
+- 状態: 検証済み
+- 目的・受け入れ条件: 依頼のスケッチどおり、本文の右に「01. はじめに」形式の目次を縦線つきで置く。読んでいる項目は明るくして右にずらし、縦線がその位置の点をよけて右にふくらむ。
+- 変更内容・対象ファイル:
+  - `src/routes/blog/[blog_id]/+page.svelte`: 目次にSVGの線と点を追加。スクロール・リサイズ・`#` の変更時に現在の見出しを求める。画面に表示されない見出しは目次から除く。
+  - `src/lib/blog.scss`: 1280px以上で `.toc` を画面右に固定（本文パネルと縦線の間は48px、項目どうしの間は20px）。番号と「・」はCSSで付ける。番号の書体は Futura PT Demi（数値の600ではHeavyになるため `local()` で指定）。入っていない環境では、同梱したJost（数字とピリオドのみ、OFL）で表示する。
+  - `static/fonts/`: `jost-digits.woff2`（Google Fontsから取得、1.7KB）とライセンス `jost-OFL.txt` を追加。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `/blog/[blog_id]` の全記事。1280px以上では本文冒頭の箱型の目次が右側に移る。1280px未満は従来の箱型のまま。目次が画面の高さに収まらないときは目次内をスクロールし、現在の項目を追う。
+- 検証コマンド・結果: `vite dev` とPlaywright（Chromium）で確認。全9記事の目次71項目をクリックし、現在地の表示がすべて一致。ホイール操作で11項目が順に切り替わる。1666 / 1440 / 1280 / 1279 / 390px幅で横はみ出しなし。`svelte-check` は既存エラー2件のみ。`npm run build:svelte` 成功。
+- Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
+- 未確認事項・残課題: SafariとFirefox、実機は未確認。
+- 関連コミット・PR: Issue #28
