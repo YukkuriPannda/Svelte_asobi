@@ -1,7 +1,7 @@
 :global(.body) {
   margin: 0;
 }
-/* 色・フォント・角丸・幅はブログ一覧（BlogDashboard / BlogPanel）に合わせる */
+/* 色・フォント・角丸はブログ一覧（BlogDashboard / BlogPanel）に合わせる */
 .body{
   background-color: var(--color-ink);
   color: var(--color-paper);
@@ -16,7 +16,8 @@
   margin: 15px auto 0px auto;
   border-radius: 10px;
   padding: 50px;
-  width: 60%;
+  width: 740px; // 本文640px + 左右の余白50pxずつ
+  max-width: 95%;
   background-color: var(--color-surface);
   min-height: 100vh;
   > code {
@@ -96,10 +97,9 @@
   }
 }
 
-// ブログ一覧（BlogDashboard）と同じ600pxで全幅に切り替える
+// ブログ一覧（BlogDashboard）と同じ600pxで余白を詰める
 @media (max-width: 600px) {
   .markdown-body {
-    width: 95%;
     padding: 20px 10px;
   }
 }

@@ -149,3 +149,15 @@ npm run visual -- --grep 'component:(article|toc)$'
 - 検証コマンド・結果: 生成データの差分がこの記事だけであることを確認。Playwrightで見出し13個がすべて表示され、`audio` 4個が入れ子になっていないことを確認。
 - Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
 - 未確認事項・残課題: 音声の再生は未確認。
+
+### 2027-01-01 — PC版の記事本文の横幅を640pxに固定する（Issue #28）
+
+- 状態: 検証済み
+- 目的・受け入れ条件: 依頼「PC版のmarkdown-bodyの横幅を640」「本文640にして」。画面幅によらず文章の幅を640pxにする（左右の余白50pxを含むパネルの外幅は740px）。
+- 変更内容・対象ファイル: `src/lib/blog.scss` の `.markdown-body` を `width: 60%` → `width: 740px; max-width: 95%`。600px以下の `width: 95%` は `max-width` と重複するため削除。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `/blog/[blog_id]` の全記事。601px以上で変わり、約779px未満では95%幅になる。600px以下の表示は従来どおり。
+- 検証コマンド・結果: `vite dev` とPlaywright（Chromium）で測定。`/blog/Claude_Vibe` は 1920 / 1440 / 900 / 779px幅で文章640px・パネル740px、700px幅でパネル665px、390px幅でパネル370.5px。全9記事を1440px・390px幅で開き、横はみ出しなし。`svelte-check` はエラー2件（`blog.scss` 以外）。
+- Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
+- 未確認事項・残課題: 2026-12-18にそろえた本文パネルとヘッダーのblogタブの左端（20%）は、画面幅約1233px以外では一致しなくなる（1440px幅で本文パネル350px、タブ288px）。実機未確認。
+- 関連コミット・PR: Issue #28
