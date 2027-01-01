@@ -138,3 +138,14 @@ npm run visual -- --grep 'component:(article|toc)$'
 - Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
 - 未確認事項・残課題: 実機未確認。
 - 関連コミット・PR: 未コミット
+
+### 2027-01-01 — PignosePGB100の記事の後半が表示されない不具合を修正
+
+- 状態: 検証済み
+- 目的・受け入れ条件: 1つ目の `<audio>` に閉じタグがなく、以降の本文がすべて `audio` の中に入って表示されなかった。記事の最後まで表示する。
+- 変更内容・対象ファイル: `content/posts/PignosePGB100.md` に `</audio>` を追加し、`npm run build:parse-data` で `src/lib/generated/blog_output.json` を再生成。
+- props・依存コンポーネントへの影響: なし。
+- 影響するページ・表示バリエーション: `/blog/PignosePGB100` のみ。
+- 検証コマンド・結果: 生成データの差分がこの記事だけであることを確認。Playwrightで見出し13個がすべて表示され、`audio` 4個が入れ子になっていないことを確認。
+- Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
+- 未確認事項・残課題: 音声の再生は未確認。
