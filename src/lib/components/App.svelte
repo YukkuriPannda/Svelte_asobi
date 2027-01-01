@@ -78,7 +78,7 @@
 		<div class="icons info">
 			<div class="instagram">
 				<a href="https://www.instagram.com/funahaya1991/">
-					<img src="/Instagram_Glyph_Gradient.svg" />
+					<img src="/Instagram_Glyph_Gradient.svg" alt="Instagram" />
 				</a>
 			</div>
 			<div class="twitter">
@@ -194,6 +194,9 @@
 	}
 	.icons div img {
 		height: 30px;
+	}
+	.instagram img {
+		filter: grayscale(1);
 	}
 	.YCC,.KLOUD{
 		display: flex;
