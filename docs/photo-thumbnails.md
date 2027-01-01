@@ -17,3 +17,9 @@
 ## ホームのカバー画像
 
 ホーム（`/`）の背景は `static/photo-cover/` のWebPからランダムに1枚を表示する。同じ生成器（`scripts/photo-thumbnails.mjs` の `cover` プリセット）で作り、長辺1920px以下・WebP品質75で保存する。`npm run build` / `build:svelte` は `check:photo-cover` でmanifestを照合するため、写真を追加したら `npm run photos:cover` も実行する。
+
+## ブログ一覧のカード背景
+
+`/blog` のカードの背景にはサムネイルのドットを敷く。ドットは `static/blog-thumbnails/` のWebP（長辺480px以下・品質75）から描く。同じ生成器の `blog` プリセットで、記事の `thumnail_path`（http(s) か、`/Works/…` のような `static/` の画像）から作る。`thumnail_path` のない記事は対象外で、カードは単色になる。
+
+記事を追加したとき、または `thumnail_path` を変えたときは、記事を `git add` してから `npm run blog:thumbnails` を実行し、WebPと `manifest.json` を一緒にコミットする。`npm run build` / `build:svelte` は `check:blog-thumbnails` で照合し、不足があれば失敗する。

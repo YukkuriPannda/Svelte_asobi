@@ -85,6 +85,7 @@ IXO 12で録音）
 ### ノブをあまり回していない状態
 
 <audio src="https://img.rhoknov.net/pignose/speaker01.mp3" controls>
+</audio>
 
 ### ノブを目いっぱい回した状態(ひずんでいる状態)
 
