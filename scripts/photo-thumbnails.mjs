@@ -6,20 +6,27 @@ import matter from 'gray-matter';
 import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const photosDirectory = path.join(root, 'content', 'photos');
-// thumbnails: /photo のタイル用。cover: ホーム（/）の全画面背景用。
+// thumbnails: /photo のタイル用。cover: ホーム（/）の全画面背景用。blog: /blog のカードの背景（ドットにしてぼかす）用。
 const presets = {
 	thumbnails: { directory: 'photo-thumbnails', width: 768, quality: 80, script: 'photos:thumbnails' },
-	cover: { directory: 'photo-cover', width: 1920, quality: 75, script: 'photos:cover' }
+	cover: { directory: 'photo-cover', width: 1920, quality: 75, script: 'photos:cover' },
+	blog: {
+		directory: 'blog-thumbnails',
+		width: 480,
+		quality: 75,
+		script: 'blog:thumbnails',
+		content: 'posts',
+		field: 'thumnail_path'
+	}
 };
 const preset = presets[process.argv[3] ?? 'thumbnails'];
 if (!preset) throw new Error(`Unknown preset: ${process.argv[3]} (${Object.keys(presets).join(' | ')})`);
 const outputDirectory = path.join(root, 'static', preset.directory);
 const manifestPath = path.join(outputDirectory, 'manifest.json');
-const { width, quality } = preset;
+const { width, quality, content = 'photos', field = 'img_path' } = preset;
 
 function trackedPhotoFiles() {
-	const result = execFileSync('git', ['ls-files', '--', 'content/photos/*.md'], {
+	const result = execFileSync('git', ['ls-files', '--', `content/${content}/*.md`], {
 		cwd: root,
 		encoding: 'utf8'
 	});
@@ -31,12 +38,23 @@ async function photoSources() {
 	for (const relativePath of trackedPhotoFiles()) {
 		const absolutePath = path.join(root, relativePath);
 		const source = matter(await readFile(absolutePath, 'utf8')).data;
-		if (typeof source.img_path !== 'string' || !/^https?:\/\//i.test(source.img_path)) {
-			throw new Error(`${relativePath} must contain an http(s) img_path`);
+		const sourceUrl = source[field];
+		// 記事はサムネイルなしと、static/ の画像（/Works/… など）も許す
+		if (content === 'posts' && !sourceUrl) continue;
+		const isLocal = content === 'posts' && /^\/(?!\/)/.test(sourceUrl);
+		if (typeof sourceUrl !== 'string' || !(isLocal || /^https?:\/\//i.test(sourceUrl))) {
+			throw new Error(`${relativePath} must contain an http(s) ${field}`);
 		}
-		photos.push({ id: path.basename(relativePath, '.md'), sourceUrl: source.img_path });
+		photos.push({ id: path.basename(relativePath, '.md'), sourceUrl });
 	}
 	return photos;
+}
+
+async function readSource(sourceUrl) {
+	if (sourceUrl.startsWith('/')) return readFile(path.join(root, 'static', sourceUrl));
+	const response = await fetch(sourceUrl);
+	if (!response.ok) throw new Error(`Failed to download ${sourceUrl}: HTTP ${response.status}`);
+	return Buffer.from(await response.arrayBuffer());
 }
 
 async function generate() {
@@ -44,11 +62,7 @@ async function generate() {
 	await mkdir(outputDirectory, { recursive: true });
 	const records = [];
 	for (const photo of photos) {
-		const response = await fetch(photo.sourceUrl);
-		if (!response.ok) {
-			throw new Error(`Failed to download ${photo.sourceUrl}: HTTP ${response.status}`);
-		}
-		const sourceBytes = Buffer.from(await response.arrayBuffer());
+		const sourceBytes = await readSource(photo.sourceUrl);
 		const { data, info } = await sharp(sourceBytes)
 			.rotate()
 			.resize({ width, height: width, fit: 'inside', withoutEnlargement: true })
@@ -118,4 +132,4 @@ async function check() {
 const mode = process.argv[2];
 if (mode === 'generate') await generate();
 else if (mode === 'check') await check();
-else throw new Error('Usage: node scripts/photo-thumbnails.mjs <generate|check> [thumbnails|cover]');
+else throw new Error('Usage: node scripts/photo-thumbnails.mjs <generate|check> [thumbnails|cover|blog]');

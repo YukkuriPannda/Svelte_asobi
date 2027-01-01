@@ -8,6 +8,11 @@ export function photoCoverUrl(id: string): string {
 	return `/photo-cover/${encodeURIComponent(filename)}`;
 }
 
+export function blogThumbnailUrl(id: string): string {
+	const filename = `${encodeURIComponent(id)}.webp`;
+	return `/blog-thumbnails/${encodeURIComponent(filename)}`;
+}
+
 export function photoOgImageUrl(id: string): string {
 	const filename = `${encodeURIComponent(id)}.jpg`;
 	return `/photo-og/${encodeURIComponent(filename)}`;
