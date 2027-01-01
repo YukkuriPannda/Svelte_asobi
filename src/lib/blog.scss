@@ -1,3 +1,10 @@
+/* Futuraが入っていない環境の目次番号用。形の近いJostの数字とピリオドだけを同梱（OFL） */
+@font-face {
+  font-family: 'Jost Digits';
+  src: url('/fonts/jost-digits.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
 :global(.body) {
   margin: 0;
 }
@@ -76,6 +83,8 @@
     }
     li::before { content: none; border-left: none; padding-left: 0; margin-right: 0; }
     a { color: var(--color-paper); }
+    a::before { content: '・'; }
+    .toc-line { display: none; }
     a:hover, a:focus-visible { color: var(--color-key); }
     background-color: var(--color-ink);
     padding: 10px;
@@ -94,6 +103,63 @@
     margin-top: 40px;
     font-size: 13px;
     color: var(--color-muted);
+  }
+}
+
+// 本文パネル（740px）の右に目次が入る幅では、目次を画面に固定して現在地を示す
+@media (min-width: 1280px) {
+  .markdown-body .toc {
+    position: fixed;
+    top: 50%;
+    left: calc(50% + 370px + 40px); // 縦線は目次の左端から8pxなので、パネルと線の間は48px
+    right: 16px;
+    max-width: 320px;
+    max-height: calc(100vh - 240px); // 上下120px。ページ先頭でヘッダーに重ねない
+    overflow-y: auto;
+    scrollbar-width: none;
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    h2 { display: none; }
+    .toc-list { position: relative; }
+    .toc-line {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 100%;
+      pointer-events: none;
+      g { transition: transform 0.3s ease; }
+      path { fill: none; stroke: var(--color-paper); stroke-width: 1.5; }
+      circle { fill: var(--color-paper); }
+    }
+    ul { counter-reset: toc; padding: 20px 0; }
+    li { margin: 0 0 10px; counter-increment: toc; }
+    a {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding-left: 22px;
+      margin-right: 10px; // 現在の項目が右にずれる分
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--color-muted);
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    a::before {
+      content: counter(toc, decimal-leading-zero) '.';
+      flex: 0 0 28px; // 数字ごとに字幅が違うので、見出しの左端をそろえる
+      font-family: Futura, 'Futura PT', 'Jost Digits', sans-serif;
+      font-weight: 800; // Extra Bold
+    }
+    a[aria-current] { color: var(--color-paper); transform: translateX(10px); }
+    a:hover, a:focus-visible { color: var(--color-key); }
+    @media (prefers-reduced-motion: reduce) {
+      a, .toc-line g { transition: none; }
+    }
   }
 }
 
