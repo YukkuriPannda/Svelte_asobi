@@ -98,3 +98,9 @@ npm run visual -- --grep 'component:(card-Claude_Vibe|card-DOPAGAKI-Z|card-drive
 - Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
 - 未確認事項・残課題: Safari、Firefox、実機は未確認。
 - 関連コミット・PR: 未コミット
+
+### 2027-01-02 — 一覧を縦に貫く線を引き、その周りだけにドットを出す
+
+- 状態: 検証済み
+- 変更内容・検証・未確認事項は [DotBlurBackground の記録](DotBlurBackground.md) の同日の項。
+- 関連コミット・PR: 未コミット
