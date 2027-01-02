@@ -1,9 +1,20 @@
 <script lang="ts">
+	import type { CurvePoint } from '$lib/verticalCurve';
+	import BlogLines from './BlogLines.svelte';
 	import BlogPanel from './BlogPanel.svelte';
 	export let articles;
+
+	let width = 0;
+	let height = 0;
+	let dotsByCard = new Map<HTMLElement, CurvePoint[]>();
+
+	function setDots(card: HTMLElement, dots: CurvePoint[]) {
+		dotsByCard = new Map(dotsByCard).set(card, dots);
+	}
 </script>
 
-<div class="main" data-visual-id="blog-dashboard">
+<div class="main" data-visual-id="blog-dashboard" bind:clientWidth={width} bind:clientHeight={height}>
+	<BlogLines {width} {height} cards={[...dotsByCard].map(([card, dots]) => ({ card, dots }))} />
 	{#each articles as _, i}
 		<BlogPanel
 			title={articles[i].title}
@@ -12,6 +23,7 @@
 			thumnail_path={articles[i].thumnail_path}
 			tags={articles[i].tags}
 			likes={1}
+			onDots={setDots}
 		/>
 	{/each}
 </div>
@@ -23,6 +35,9 @@
 		padding: 20px 0;
 		width: 60%;
 		min-height: 100vh;
+		/* 線とカードの重なり順をこの中で決める（カードの地・ドット → 線 → 文字と画像） */
+		position: relative;
+		isolation: isolate;
 	}
 	@media (max-width: 600px) {
 		.main {
