@@ -91,3 +91,14 @@ npm run visual -- --grep 'component:(gallery)$'
 - 影響するページ・表示バリエーション: `/works`。画像の左端はヘッダーのタブ（20%）とはそろわない（1280px幅で画像の左端280px、タブ256px）。
 - 検証コマンド・結果: Playwrightで1280px・390px幅の画像の中心が枠の中心（640px / 195px）と一致することを確認。
 - 関連コミット・PR: 未コミット
+
+### 2027-01-02 — 画像の読み込み中の表示を追加
+
+- 状態: 実装・検証済み
+- 目的・受け入れ条件: 画像を待つカードに、共通の読み込み表示を出す。完了でも失敗でも消え、大きなレイアウトずれがない。
+- 変更内容・対象ファイル: `src/routes/works/+page.svelte` の画像に寸法（全画像共通の720×257）、`aria-busy`、`use:imageLoading` を追加。表示は `src/app.html` の `[aria-busy='true']`（網点の上を光の帯が流れる。動きを減らす設定では静止）、消す処理は `src/lib/image-loading.ts`。
+- 影響するページ・表示バリエーション: `/works`。失敗時は代替文字を表示し、枠の大きさは保つ（リンクの `max-width` と画像の `aspect-ratio` で固定。ないとスマホで720px幅にはみ出す）。
+- Visual Diffの確認・baseline更新の有無: `gallery` は差分なし。全体の撮影はヘッダーのタブの線（1244px）が出るタイミングで揺れることがある。baselineの更新なし。
+- 検証コマンド・結果: `npx playwright test image-loading` で、画像の応答を止めて1440px幅とPixel 7エミュレーションの読み込み中・完了・失敗を確認。画像だけを遅らせた撮影でも、レイアウトずれ（CLS）は0。`npm run check` は既存エラー2件のみ。
+- 未確認事項・残課題: 実機・Safari・Firefoxは未確認。
+- 関連コミット・PR: Issue #32、未コミット

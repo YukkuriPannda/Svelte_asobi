@@ -14,6 +14,7 @@
 		rippleAlive,
 		type CursorRipple
 	} from '$lib/halftone/ripple';
+	import { imageLoading } from '$lib/image-loading';
 	import { photoPost } from '$lib/PostData';
 	import { photoThumbnailUrl } from '$lib/photo-thumbnails';
 	import { onMount, onDestroy, tick } from 'svelte';
@@ -351,6 +352,10 @@
 								bind:this={thumbnailImages[photoPost[i].id]}
 								src={photoThumbnailUrl(photoPost[i].id)}
 								alt={photoPost[i].title}
+								width={photoPost[i].width}
+								height={photoPost[i].height}
+								aria-busy="true"
+								use:imageLoading
 								on:error={() => handleThumbnailError(photoPost[i].id)}
 							/>
 							{#if cursorTiles[photoPost[i].id] !== undefined}

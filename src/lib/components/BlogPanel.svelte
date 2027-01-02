@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageLoading } from '$lib/image-loading';
 	import { blogThumbnailUrl } from '$lib/photo-thumbnails';
 	import type { CurvePoint } from '$lib/verticalCurve';
 	import DotBlurBackground from './DotBlurBackground.svelte';
@@ -18,7 +19,8 @@
 	{#if thumnail_path}
 		<DotBlurBackground src={blogThumbnailUrl(id)} onDots={(dots) => onDots(card, dots)} />
 	{/if}
-	<img src={thumnail_path} />
+	<!-- サムネイルのない記事は待つものがないので、読み込み表示を出さない -->
+	<img src={thumnail_path} alt="" aria-busy={thumnail_path ? 'true' : undefined} use:imageLoading />
 	<div>
 		<h1><a href="/blog/{id}">{title}</a></h1>
 		<h2>
