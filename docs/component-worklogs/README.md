@@ -9,6 +9,7 @@ Svelteコンポーネントのソースごとに一つの記録を持つ。props
 | App                     | `src/lib/components/App.svelte`                     | [記録](App.md)                     |
 | ActivityHeatmap         | `src/lib/components/ActivityHeatmap.svelte`         | [記録](ActivityHeatmap.md)         |
 | BlogDashboard           | `src/lib/components/BlogDashboard.svelte`           | [記録](BlogDashboard.md)           |
+| BlogLines               | `src/lib/components/BlogLines.svelte`               | [記録](BlogLines.md)               |
 | BlogPanel               | `src/lib/components/BlogPanel.svelte`               | [記録](BlogPanel.md)               |
 | CoverHalftone           | `src/lib/components/CoverHalftone.svelte`           | [記録](CoverHalftone.md)           |
 | DotBlurBackground       | `src/lib/components/DotBlurBackground.svelte`       | [記録](DotBlurBackground.md)       |

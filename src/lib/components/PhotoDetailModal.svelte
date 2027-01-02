@@ -21,6 +21,16 @@
 
 	let photoImage: HTMLDivElement | undefined;
 
+	// サムネイルが届くまで、写真と同じ形の読み込み表示を出す（失敗しても消す）
+	let thumbnailPending = false;
+	onMount(() => {
+		if (!id) return;
+		const image = new Image();
+		image.onload = image.onerror = () => (thumbnailPending = false);
+		image.src = photoThumbnailUrl(id);
+		thumbnailPending = !image.complete;
+	});
+
 	let currentState = 0;
 	const state1_wheelY = 300;
 	const state2_wheelY = 600;
@@ -53,8 +63,21 @@
 	<div class="modalwindow">
 		<div class="modalcontent" on:wheel={handleWheel}>
 			<div class="photo state{currentState}">
-				<div class="photoImage" bind:this={photoImage}>
-					<img src={post.img_path} alt="Photo" />
+				{#if thumbnailPending && post.width && post.height}
+					<span
+						class="thumbnailLoading"
+						aria-busy="true"
+						style:aspect-ratio="{post.width} / {post.height}"
+						style:width="min(100%, {(100 * post.width) / post.height}vh)"
+					></span>
+				{/if}
+				<!-- 一覧用サムネイルを背景に敷き、元データが読み込まれたら上に重ねて表示する -->
+				<div
+					class="photoImage"
+					bind:this={photoImage}
+					style:background-image="url('{photoThumbnailUrl(post.id)}')"
+				>
+					<img src={post.img_path} alt="Photo" width={post.width} height={post.height} />
 				</div>
 				<!-- 開いた直後に一度だけドット化の入場演出を再生する（縮小版から描く） -->
 				<HalftonePhoto src={photoThumbnailUrl(post.id)} photo={photoImage} entrance />
@@ -220,9 +243,16 @@
 				width: 100%;
 				height: 100%;
 				transition: width 0.5s ease-in-out;
+				.thumbnailLoading {
+					position: absolute;
+					inset: 0;
+					margin: auto;
+				}
 				.photoImage {
 					width: 100%;
 					height: 100%;
+					/* 元データの object-fit: contain と同じ位置にサムネイルを表示する */
+					background: center / contain no-repeat;
 				}
 				&.state1,
 				&.state2,

@@ -145,3 +145,14 @@ Desktopのbaselineは未登録。未実施の検証を成功として記録し�
 - Visual Diffの確認・baseline更新の有無: `npm run visual` は `.visual/environment.json` の環境不一致（OS 10.0.26300・フォントハッシュ変更）で比較前に停止し未実施。baseline更新なし。
 - 未確認事項・残課題: 機材が複数あると縦に並ぶ（390px で `gakusou` は 20–276px に収まることを確認）。実機・Safari未確認。
 - 関連コミット・PR: Issue #4
+
+### 2027-01-02 — 画像の読み込み中の表示を追加
+
+- 状態: 実装・検証済み
+- 目的・受け入れ条件: 画像を待つカードに、共通の読み込み表示を出す。完了でも失敗でも消え、大きなレイアウトずれがない。
+- 変更内容・対象ファイル: `PhotoDetailModal-mobile.svelte`。サムネイルが届くまで写真と同じ形の読み込み表示を出し、`img` に寸法を付けて読み込み前から幅を確保した。表示のCSSは `src/app.html` の `[aria-busy='true']`。
+- 影響するページ・表示バリエーション: `/photo/[photo_id]`、`/photo` から開いたモーダル（スマホ）。
+- Visual Diffの確認・baseline更新の有無: 既存のVisual対象はDesktopのみのため、比較なし。
+- 検証コマンド・結果: `npx playwright test image-loading` で、画像の応答を止めて1440px幅とPixel 7エミュレーションの読み込み中・完了・失敗を確認。画像だけを遅らせた撮影でも、レイアウトずれ（CLS）は0。`npm run check` は既存エラー2件のみ。
+- 未確認事項・残課題: 実機・Safari・Firefoxは未確認。
+- 関連コミット・PR: Issue #32、未コミット

@@ -98,3 +98,20 @@ npm run visual -- --grep 'component:(card-Claude_Vibe|card-DOPAGAKI-Z|card-drive
 - Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
 - 未確認事項・残課題: Safari、Firefox、実機は未確認。
 - 関連コミット・PR: 未コミット
+
+### 2027-01-02 — 一覧を縦に貫く線を引き、その周りだけにドットを出す
+
+- 状態: 検証済み
+- 変更内容・検証・未確認事項は [DotBlurBackground の記録](DotBlurBackground.md) の同日の項。
+- 関連コミット・PR: 未コミット
+
+### 2027-01-02 — 画像の読み込み中の表示を追加
+
+- 状態: 実装・検証済み
+- 目的・受け入れ条件: 画像を待つカードに、共通の読み込み表示を出す。完了でも失敗でも消え、大きなレイアウトずれがない。
+- 変更内容・対象ファイル: `BlogPanel.svelte` のサムネイルに `aria-busy` と `use:imageLoading`、装飾画像なので `alt=""` を追加。表示は `src/app.html` の `[aria-busy='true']`（網点の上を光の帯が流れる。動きを減らす設定では静止）、消す処理は `src/lib/image-loading.ts`。
+- 影響するページ・表示バリエーション: `/blog`。サムネイルのない記事には出さない。失敗時は画像枠だけを空ける。
+- Visual Diffの確認・baseline更新の有無: 変更前のコードで作ったbaselineと1並列で比べ、差分なし。baselineの更新なし。
+- 検証コマンド・結果: `npx playwright test image-loading` で、画像の応答を止めて1440px幅とPixel 7エミュレーションの読み込み中・完了・失敗を確認。画像だけを遅らせた撮影でも、レイアウトずれ（CLS）は0。`npm run check` は既存エラー2件のみ。
+- 未確認事項・残課題: 実機・Safari・Firefoxは未確認。
+- 関連コミット・PR: Issue #32、未コミット

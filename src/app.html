@@ -20,6 +20,25 @@
 		body {
 			font-family: 'Courier New', Courier, monospace;
 		}
+		/* 画像の読み込み中の表示: 網点の上を光の帯が流れる。外すのは $lib/image-loading */
+		[aria-busy='true'] {
+			background:
+				linear-gradient(100deg, #292929d9 35%, #29292900 50%, #292929d9 65%) 100% 0 / 300% 100%,
+				radial-gradient(circle, #8a8a8a 2px, transparent 2.5px) 0 0 / 8px 8px,
+				var(--color-surface);
+			animation: image-loading 1.6s linear infinite;
+		}
+		@keyframes image-loading {
+			to {
+				background-position: 0 0, 0 0, 0 0;
+			}
+		}
+		@media (prefers-reduced-motion: reduce) {
+			[aria-busy='true'] {
+				animation: none;
+				background-position: 50% 0, 0 0, 0 0;
+			}
+		}
 	</style>
 	%sveltekit.head%
 </head>

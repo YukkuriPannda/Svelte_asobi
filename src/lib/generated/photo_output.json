@@ -12,7 +12,9 @@
       "StreetPhotograhy"
     ],
     "explanation": "<p>絵画になるような題材はいたるところにある。</p>\n<p>カメラで切取り、額窓しよう。</p>\n<p>あなたの生活のいいところを見つけよう。</p>\n<p>ポケットに、カメラをいれて</p>\n",
-    "id": "gakusou"
+    "id": "gakusou",
+    "width": 512,
+    "height": 768
   },
   {
     "draft": true,
@@ -27,7 +29,9 @@
       "Canon EOS5D"
     ],
     "explanation": "<p>熱海で撮影した一枚。 熱海の漁港は全体的な彩度が低い。\nそれは彩度が高いものは潮風にさらされ劣化が進むためだが、このドラム缶だけが誇らしげに鮮やかな色を放っていた</p>\n",
-    "id": "gyokou"
+    "id": "gyokou",
+    "width": 768,
+    "height": 512
   },
   {
     "draft": true,
@@ -42,7 +46,9 @@
       "StreetPhotograhy"
     ],
     "explanation": "<p>マレーシアでの村での一枚。</p>\n<p>いい影を見つけた。いい光を見つけた。</p>\n<p>たったそれだけだが、それが記憶を呼び起こす。</p>\n",
-    "id": "hikari_kage01"
+    "id": "hikari_kage01",
+    "width": 768,
+    "height": 512
   },
   {
     "draft": true,
@@ -57,7 +63,9 @@
       "StreetPhotograhy"
     ],
     "explanation": "<p>熱海で撮影した一枚。</p>\n<p>傘というオブジェクトは被写体の匿名性を向上させるというのは有名な話であるが、それはビニール傘でも同様のようだ。</p>\n<p>傘が白く光ることにより、薄暗い周りの雰囲気との対比構造がつくれ、傘にアイコン的な意味を持たせることができた。</p>\n",
-    "id": "kasa"
+    "id": "kasa",
+    "width": 512,
+    "height": 768
   },
   {
     "draft": true,
@@ -69,7 +77,9 @@
       "StreetPhotograhy"
     ],
     "explanation": "<p>写真を絵画としてみたとき、きれいな景色や、美しい表情は必ずしも必要ではない。</p>\n<p>本当に必要なのはこの世界をどう見たか、である。</p>\n<p>白い柵の直線と曲線の交わりと、青空。</p>\n<p>そこに友達の赤いバックがアクセントとして存在している。</p>\n<p>それだけでいい。</p>\n",
-    "id": "minimal_and_accent"
+    "id": "minimal_and_accent",
+    "width": 768,
+    "height": 768
   },
   {
     "draft": true,
@@ -85,7 +95,9 @@
       "StreetPhotography"
     ],
     "explanation": "<p>回る。</p>\n<p>人間は回転運動に美しさを覚えるようにできている。</p>\n<p>合理的な美しさの探求。</p>\n",
-    "id": "rot"
+    "id": "rot",
+    "width": 768,
+    "height": 512
   },
   {
     "draft": true,
@@ -100,7 +112,9 @@
       "StreetPhotograhy"
     ],
     "explanation": "<p>花火を持つその手には、私を育ててくれたその手には、長年の苦労と感情が皺として刻み込まれている。</p>\n",
-    "id": "sonote"
+    "id": "sonote",
+    "width": 512,
+    "height": 768
   },
   {
     "draft": true,
@@ -115,7 +129,9 @@
       "StreetPhotograhy"
     ],
     "explanation": "<p>亡くなった祖父がつかっていたOlympus om-1を修復して撮った一枚。</p>\n<p>このホームは万博の会場がある夢洲駅のホームであるが、駅からの出口であるのと同時にまた、夢への入り口でもあると思う。</p>\n",
-    "id": "ugoki_houkou01 copy"
+    "id": "ugoki_houkou01 copy",
+    "width": 768,
+    "height": 509
   },
   {
     "draft": true,
@@ -130,6 +146,8 @@
       "StreetPhotograhy"
     ],
     "explanation": "<p>動きは至る所にある。</p>\n<p>明るさの情報しかない。それでも、動いている</p>\n<p>止まっていても、動いている</p>\n",
-    "id": "ugoki_houkou01"
+    "id": "ugoki_houkou01",
+    "width": 768,
+    "height": 512
   }
 ]

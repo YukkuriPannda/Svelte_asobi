@@ -27,6 +27,17 @@
 	// .modalcontent の実スクロール率でエフェクトを進める
 	let modalContent: HTMLDivElement | undefined;
 	let photoImage: HTMLDivElement | undefined;
+
+	// サムネイルが届くまで、写真と同じ形の読み込み表示を出す（失敗しても消す）
+	let thumbnailPending = false;
+	onMount(() => {
+		if (!id) return;
+		const image = new Image();
+		image.onload = image.onerror = () => (thumbnailPending = false);
+		image.src = photoThumbnailUrl(id);
+		thumbnailPending = !image.complete;
+	});
+
 	let scrollTop = 0;
 	let maxScroll = 0;
 	// ドットの効き具合に合わせて写真を暗くし、ぼかす（最大で明るさ50%・4px）
@@ -99,13 +110,21 @@
 			on:touchend={handleTouchEnd}
 		>
 			<div class="photo state" style:filter="brightness({1 - MAX_DIM * effectStrength}) blur({MAX_BLUR_PX * effectStrength}px)">
+				{#if thumbnailPending && post.width && post.height}
+					<span
+						class="thumbnailLoading"
+						aria-busy="true"
+						style:aspect-ratio="{post.width} / {post.height}"
+						style:width="min(100%, {(100 * post.width) / post.height}vh)"
+					></span>
+				{/if}
 				<!-- 一覧用サムネイルを背景に敷き、元データが読み込まれたら上に重ねて表示する -->
 				<div
 					class="photoImage"
 					bind:this={photoImage}
 					style:background-image="url('{photoThumbnailUrl(post.id)}')"
 				>
-					<img src={post.img_path} alt="Photo" />
+					<img src={post.img_path} alt="Photo" width={post.width} height={post.height} />
 				</div>
 				<!-- ドット化は細部が残らないため、軽い一覧用サムネイルから描く -->
 				<HalftonePhoto
@@ -230,6 +249,11 @@
 				&.state2,
 				&.state3 {
 					width: 100%;
+				}
+				.thumbnailLoading {
+					position: absolute;
+					inset: 0;
+					margin: auto;
 				}
 				.photoImage {
 					height: 100%;

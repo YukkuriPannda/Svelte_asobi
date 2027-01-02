@@ -333,3 +333,14 @@ npm run visual -- --grep 'component:(gallery|tile-0|tile-1|tile-2|tile-3|tile-4|
 - Visual Diffの確認・baseline更新の有無: このworktreeにはbaselineが無いため未実施。
 - 未確認事項・残課題: カーソルのドットエフェクト（HalftonePhoto）は透明の地（`clearColor(0,0,0,0)`）で描くことをコードで確認したが、黒地での見え方は撮影していない。実機未確認。
 - 関連コミット・PR: 未コミット
+
+### 2027-01-02 — 画像の読み込み中の表示を追加
+
+- 状態: 実装・検証済み
+- 目的・受け入れ条件: 画像を待つカードに、共通の読み込み表示を出す。完了でも失敗でも消え、大きなレイアウトずれがない。
+- 変更内容・対象ファイル: `src/routes/photo/+page.svelte` のサムネイルに `width` / `height`、`aria-busy`、`use:imageLoading` を追加。表示は `src/app.html` の `[aria-busy='true']`（網点の上を光の帯が流れる。動きを減らす設定では静止）、消す処理は `src/lib/image-loading.ts`。寸法は `scripts/PostDataPaser.ts` が `static/photo-thumbnails/manifest.json` から `photo_output.json` へ書き出す。写真の追加時は `photos:thumbnails` の後に `build:parse-data` を実行する。
+- 影響するページ・表示バリエーション: `/photo`。失敗時は従来のエラー表示。
+- Visual Diffの確認・baseline更新の有無: 変更前のコードで作ったbaselineと1並列で比べ、差分なし。baselineの更新なし。
+- 検証コマンド・結果: `npx playwright test image-loading` で、画像の応答を止めて1440px幅とPixel 7エミュレーションの読み込み中・完了・失敗を確認。画像だけを遅らせた撮影でも、レイアウトずれ（CLS）は0。`npm run check` は既存エラー2件のみ。
+- 未確認事項・残課題: 実機・Safari・Firefoxは未確認。
+- 関連コミット・PR: Issue #32、未コミット
