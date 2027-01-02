@@ -1,7 +1,5 @@
 export type CurvePoint = { x: number; y: number };
 
-/** 曲がりの左右の位置（幅に対する比率）。上から順に交互に通る。真ん中（0.5）から右に収める */
-const SWING = [0.92, 0.55];
 /** 1つの曲がりの高さの上限（px） */
 const SEGMENT_PX = 960;
 /** 曲線上の点の間隔（px） */
@@ -9,10 +7,10 @@ const POINT_GAP_PX = 6;
 
 /**
  * 上端から下端まで左右に蛇行する縦のベジェ曲線の上の点（上から順）。
- * offsets は曲がりごとの左右のずれ（幅に対する比率、繰り返し使う）、handle は制御点までの長さ（曲がりの高さに対する比率）
+ * swing は曲がりの左右の位置（幅に対する比率、上から順に繰り返し通る）、offsets は曲がりごとの左右のずれ（幅に対する比率、繰り返し使う）、handle は制御点までの長さ（曲がりの高さに対する比率）
  */
-export function verticalCurve(width: number, height: number, offsets = [0], handle = 0.5) {
-	const bendX = (i: number) => (SWING[i % SWING.length] + offsets[i % offsets.length]) * width;
+export function verticalCurve(width: number, height: number, swing: number[], offsets = [0], handle = 0.5) {
+	const bendX = (i: number) => (swing[i % swing.length] + offsets[i % offsets.length]) * width;
 	const count = Math.max(Math.ceil(height / SEGMENT_PX), 1);
 	const h = height / count;
 	const points: CurvePoint[] = [];
