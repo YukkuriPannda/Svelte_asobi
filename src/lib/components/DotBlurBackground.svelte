@@ -1,20 +1,19 @@
 <script lang="ts">
-	// 画像を白黒の2値にし、明るい所だけを灰色のドットにして、親要素の背景に敷く。暗い所とドットの間は透明。
-	// 親には position: relative と isolation: isolate、overflow: hidden が要る
+	// 画像を彩度を落としてぼかし、親要素の背景に敷く。
+	// あわせて、画像を白黒の2値にしたときの明るい所をドットの候補として onDots に渡す（描くのは BlogLines）。
+	// 親には position: relative と overflow: hidden が要る
 	import { onMount } from 'svelte';
+	import type { CurvePoint } from '$lib/verticalCurve';
 
 	/** 画像のURL（画素を読むため同一オリジンの縮小画像） */
 	export let src: string;
+	/** ドットの候補（親の左上基準の px）。大きさが変わるたびに呼ぶ */
+	export let onDots: (dots: CurvePoint[]) => void;
 
 	/** ドットの間隔（CSS px） */
 	const CELL_PX = 8;
-	/** 粒の直径（CSS px） */
-	const DOT_PX = 4;
-	/** 上に重ねる文字とのコントラストが4.5を下回らない明るさ */
-	const DOT_COLOR = 'rgb(115, 115, 115)';
 
-	let canvas: HTMLCanvasElement;
-	let ready = false;
+	let image: HTMLImageElement;
 
 	/** 大津の方法: 暗い側と明るい側の差が最もはっきりする境目（この値以下が暗い側） */
 	function otsuThreshold(values: Uint8Array) {
@@ -39,10 +38,9 @@
 		return threshold;
 	}
 
-	function draw(image: HTMLImageElement) {
-		const ctx = canvas.getContext('2d');
-		const { clientWidth: width, clientHeight: height } = canvas;
-		if (!ctx || !width || !height) return;
+	function findDots() {
+		const { clientWidth: width, clientHeight: height, offsetLeft, offsetTop } = image;
+		if (!width || !height || !image.naturalWidth) return;
 
 		// 格子の半分の大きさを1画素にして、object-fit: cover と同じ切り抜きで明るさを読む
 		const sample = document.createElement('canvas');
@@ -63,58 +61,42 @@
 		);
 		const threshold = otsuThreshold(luma);
 
-		const dpr = Math.min(devicePixelRatio || 1, 2);
-		canvas.width = Math.round(width * dpr);
-		canvas.height = Math.round(height * dpr);
-		ctx.scale(dpr, dpr);
+		const dots: CurvePoint[] = [];
 		// 45°傾けた格子: 半段ごとに、横へ半分ずらす
 		const step = CELL_PX * Math.SQRT2;
-		ctx.fillStyle = DOT_COLOR;
-		ctx.beginPath();
 		for (let row = 0; (row * step) / 2 < height; row++) {
 			const y = (row * step) / 2;
 			for (let x = row % 2 ? step / 2 : 0; x < width; x += step) {
 				const n =
 					Math.floor((y * 2) / CELL_PX) * sample.width + Math.floor((x * 2) / CELL_PX);
 				if (luma[n] <= threshold) continue;
-				ctx.moveTo(x + DOT_PX / 2, y);
-				ctx.arc(x, y, DOT_PX / 2, 0, Math.PI * 2);
+				dots.push({ x: x + offsetLeft, y: y + offsetTop });
 			}
 		}
-		ctx.fill();
-		ready = true;
+		onDots(dots);
 	}
 
 	onMount(() => {
-		const image = new Image();
-		const observer = new ResizeObserver(() => draw(image));
 		// 読み込めなければ、親の背景色のまま見せる
-		image.onload = () => observer.observe(canvas);
-		image.src = src;
-		return () => {
-			image.onload = null;
-			observer.disconnect();
-		};
+		const observer = new ResizeObserver(findDots);
+		observer.observe(image);
+		return () => observer.disconnect();
 	});
 </script>
 
-<canvas bind:this={canvas} class:ready aria-hidden="true"></canvas>
+<img bind:this={image} {src} alt="" on:load={findDots} />
 
 <style>
-	canvas {
+	img {
 		position: absolute;
 		/* ぼかすと端が薄くなるので、その分だけ外へ広げて親で切る */
 		inset: -16px;
-		z-index: -1;
+		z-index: 0;
 		width: calc(100% + 32px);
 		height: calc(100% + 32px);
 		pointer-events: none;
-		/* 4pxの粒が消えないよう、ぼかしは弱くする */
-		filter: blur(1px);
-		opacity: 0;
-		transition: opacity 0.8s ease;
-	}
-	canvas.ready {
-		opacity: 1;
+		object-fit: cover;
+		/* 暗くするのは、上に重ねる文字とドットを読めるようにするため */
+		filter: saturate(0.25) blur(8px) brightness(0.3);
 	}
 </style>
