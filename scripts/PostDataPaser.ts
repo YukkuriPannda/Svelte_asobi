@@ -30,9 +30,12 @@ const blogDirPath = "content/posts/";
 const blogOutputFilePath = "src/lib/generated/blog_output.json";
 const photoDirPath = "content/photos/";
 const photoOutputFilePath = "src/lib/generated/photo_output.json";
+const photoThumbnailManifestPath = "static/photo-thumbnails/manifest.json";
 
 const parsePhotoMarkdownFilesToJSON = () => {
   const allPosts: PhotoPost[] = [];
+  const thumbnails: { id: string; width: number; height: number }[] =
+    JSON.parse(fs.readFileSync(photoThumbnailManifestPath, "utf-8")).photos;
 
   const fullDirPath = path.resolve(photoDirPath);
   const files = fs.readdirSync(fullDirPath);
@@ -44,8 +47,16 @@ const parsePhotoMarkdownFilesToJSON = () => {
       const { data, content } = matter(fileContent);
 
       const explanation = marked(content);
+      const id = path.basename(file, ".md");
+      const thumbnail = thumbnails.find((photo) => photo.id === id);
       allPosts.push(
-        { ...data, explanation, id: path.basename(file, ".md") } as PhotoPost,
+        {
+          ...data,
+          explanation,
+          id,
+          width: thumbnail?.width,
+          height: thumbnail?.height,
+        } as PhotoPost,
       );
     }
   });

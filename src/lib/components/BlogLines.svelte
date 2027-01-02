@@ -14,6 +14,11 @@
 	const LINE_SPEED = 1.5;
 	/** 灰色の線の速さ。オレンジと変えて、スクロールで交差する位置を動かす */
 	const SIDE_SPEED = 1.75;
+	/** 曲がりの左右の位置（一覧の幅に対する比率）。外側はカードの右端（1）からはみ出す */
+	const OUTER = 1.12;
+	const INNER = 0.55;
+	/** 画面の右端との間に残す幅（px）。横スクロールを出さないため、狭い画面では OUTER よりこちらを優先する */
+	const SCREEN_MARGIN = 8;
 	/** 隣の灰色の線の、オレンジの線からの左右のずれ（幅に対する比率）。符号が変わる所で交差する */
 	const SIDE_OFFSETS = [-0.04, 0.04];
 	/** 灰色の線の制御点の長さ。オレンジ（0.5）と変えて、形を少し崩す */
@@ -25,13 +30,13 @@
 	/** 交点に置く円の半径（px） */
 	const NODE_RADIUS = 5;
 	/** 交点からこの距離（px）まで線を隠す */
-	const NODE_CLEARANCE = 16;
+	const NODE_CLEARANCE = 10.5;
 	/** ドットの粒の直径（px） */
 	const DOT_PX = 4;
 	/** 上に重ねる文字とのコントラストが4.5を下回らない明るさ */
 	const DOT_RGB = '115, 115, 115';
 	/** 線からこの距離（px）までドットを出す。半分までは粒の大きさを変えない */
-	const MAX_RANGE_PX = 60;
+	const MAX_RANGE_PX = 15;
 	/** 狭い画面で全面に広がらないよう、範囲を一覧の幅のこの比率までに抑える */
 	const MAX_RANGE_RATIO = 0.1;
 	/** カードの角丸（BlogPanel と同じ、px） */
@@ -49,11 +54,14 @@
 	// スクロールで線がずれても端が空かないよう、ずれる分だけ長くしておく（遅いときは上へ、速いときは下へ）。
 	// 曲がりの間隔がそろうよう、長さは2本で同じにする
 	$: length = height * (1 + Math.max(Math.abs(1 - LINE_SPEED), Math.abs(1 - SIDE_SPEED)));
-	$: key = verticalCurve(width, length);
-	$: side = verticalCurve(width, length, SIDE_OFFSETS, SIDE_HANDLE);
+	$: swing = [Math.min(OUTER, canvas && width ? screenRoom() / width : OUTER), INNER];
+	$: key = verticalCurve(width, length, swing);
+	$: side = verticalCurve(width, length, swing, SIDE_OFFSETS, SIDE_HANDLE);
 	$: range = Math.min(MAX_RANGE_PX, width * MAX_RANGE_RATIO);
 	// 左側には何も描かないので、線とドットが届く所から右だけを canvas にする
-	$: left = Math.floor(Math.min(...key.map((p) => p.x - range), ...side.map((p) => p.x)) - DOT_PX);
+	$: left = Math.floor(Math.min(...[...key, ...side].map((p) => p.x - range)) - DOT_PX);
+	// 一覧の右へはみ出す分も canvas に含める
+	$: right = Math.ceil(Math.max(width, ...[...key, ...side].map((p) => p.x + NODE_RADIUS)));
 	// カードの位置は、一覧の大きさが変わったとき（どれかのカードの高さが変わったとき）だけ読み直す
 	$: boxes = cards.map(({ card, dots }) => ({
 		x: card.offsetLeft,
@@ -62,7 +70,7 @@
 		height: height && card.offsetHeight,
 		dots
 	}));
-	$: if (sprites.length) draw(key, side, boxes, left);
+	$: if (sprites.length) draw(key, side, boxes, left, right);
 
 	/** 半径 radius の円を 1px ぼかした絵。粒ごとに CSS でぼかす代わりに使う */
 	function blurredDot(radius: number, scale: number) {
@@ -79,6 +87,12 @@
 		ctx.fillStyle = gradient;
 		ctx.fillRect(0, 0, image.width, image.height);
 		return image;
+	}
+
+	/** 一覧の左端から、線を引いてよい右の限界まで（px） */
+	function screenRoom() {
+		const { left } = canvas.parentElement!.getBoundingClientRect();
+		return document.documentElement.clientWidth - left - SCREEN_MARGIN;
 	}
 
 	function shiftOf(speed: number, scrolled: number) {
@@ -117,15 +131,15 @@
 	}
 
 	function redraw() {
-		if (sprites.length) draw(key, side, boxes, left);
+		if (sprites.length) draw(key, side, boxes, left, right);
 	}
 
-	function draw(key: CurvePoint[], side: CurvePoint[], cards: typeof boxes, left: number) {
+	function draw(key: CurvePoint[], side: CurvePoint[], cards: typeof boxes, left: number, right: number) {
 		const ctx = canvas.getContext('2d');
 		if (!ctx || !width || !height) return;
 		const scale = Math.min(devicePixelRatio || 1, 2);
 		const margin = Math.round(innerHeight * OVERSCAN);
-		const viewWidth = width - left;
+		const viewWidth = right - left;
 		const viewHeight = Math.min(innerHeight + margin * 2, height);
 		const listTop = canvas.parentElement!.getBoundingClientRect().top;
 		const from = Math.round(Math.min(Math.max(-listTop - margin, 0), height - viewHeight));
@@ -148,9 +162,10 @@
 		ctx.clearRect(0, 0, pixelWidth, pixelHeight);
 		for (const card of cards) {
 			if (card.y > to || card.y + card.height < from) continue;
-			const near = key
-				.map((point) => ({ x: point.x - card.x, y: point.y + keyShift - card.y }))
-				.filter((point) => point.y > -range && point.y < card.height + range);
+			const near = [
+				...key.map(({ x, y }) => ({ x: x - card.x, y: y + keyShift - card.y })),
+				...side.map(({ x, y }) => ({ x: x - card.x, y: y + sideShift - card.y }))
+			].filter((point) => point.y > -range && point.y < card.height + range);
 			ctx.save();
 			ctx.beginPath();
 			ctx.rect(

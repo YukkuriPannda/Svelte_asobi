@@ -18,6 +18,9 @@ export type PhotoPost = {
   date?: string;
   tags?: string[];
   img_path?: string;
+  /** サムネイルの寸法（読み込み前に高さを確保するため） */
+  width?: number;
+  height?: number;
   equipments?: string[];
   explanation?: string;
 };
